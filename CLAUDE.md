@@ -1,0 +1,56 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Language
+
+- Always talk to the user in Italian.
+- Always use English for everything on GitHub: commit messages, branch names, pull requests, issues and review comments.
+
+## Project
+
+Website of the B&B "Cascina della Vachina": a static Vue 3 SPA (`<script setup>`, Vue Router 4, Vite 8, plain JS and CSS). All UI copy, README and docs are in Italian.
+
+## Commands
+
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # output in dist/
+npm run preview   # serve the build
+```
+
+There is no linter, formatter or test suite; `npm run build` is the only automated check.
+
+## Deploy
+
+- A push to `main` runs `.github/workflows/deploy.yml`: build (Node 20), copy `index.html` to `404.html` for SPA routing, publish to GitHub Pages (`public/CNAME` holds the domain).
+- `vercel.json` rewrites all paths to `index.html` for Vercel hosting.
+- `npm run deploy` publishes manually via `gh-pages`, without the `404.html` copy.
+- The contact form (`ContactsView.vue`) sends through EmailJS using `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` and `VITE_EMAILJS_PUBLIC_KEY`: `.env.local` locally, repository secrets in CI.
+
+## Architecture
+
+**Content.** `src/config/siteConfig.js` is the source for contacts, address, hours, policies, services, attractions and gallery category order, plus the `tel:`/`mailto:`/WhatsApp link helpers. Room data is not in it:
+
+- The room list (description, capacity, amenities, price, cover image filename) is an array in `RoomsView.vue`.
+- Each room has its own near-identical view (`<Name>RoomView.vue`) with hardcoded content. A change to room page layout or styling must be applied to all of them.
+- Adding a room means a new view, a route in `src/router/index.js`, an entry in `RoomsView.vue` and a folder in `public/images/rooms/<slug>/`.
+
+Routes set `meta.title`, which a router guard copies to `document.title`. Unknown paths redirect to `/`.
+
+**Images.** Views discover photos with `import.meta.glob('/public/images/...', { query: '?url' })`, so the build emits them as hashed files under `assets/`. CSS hero backgrounds instead use plain `/images/...` URLs, so renaming or moving a photo can break either kind of reference.
+
+- Room pages show every image in their folder, ordered by the first number in the filename.
+- `RoomsView.vue` picks covers by filename suffix across all of `rooms/`.
+- `GalleryView.vue` builds categories from the top-level folder name (`rooms` is shown as "Camere"), ordered by `siteConfig.galleryCategories`; it skips `hero/` and drops repeated filenames.
+
+**Styling.** `src/style.css` imports the design tokens in `src/styles/` (`colors.css`, `typography.css`, `interactions.css`); components use scoped styles with those CSS variables. Hover "float" effects (`translateY`) are only for clickable elements.
+
+`colors2.css`–`colors4.css` are candidate palettes. `components/devcomponents/ColorSwitcher.vue`, mounted in `App.vue` with a `.dev-offset` spacer, swaps them at runtime. It is a preview tool with no dev-only guard, so it also appears in production builds. A color token added to `colors.css` needs to be added to the other three palettes too.
+
+**Consent.** `CookieBanner.vue` stores consent in `localStorage`; `LocationView.vue` loads the Google Maps iframe only after separate consent. Changes to third-party services or data collection should be reflected in `PrivacyPolicyView.vue`.
+
+## Documentation caveats
+
+`FORM_CONTATTI_INFO.md` (describes a `mailto:` form), the TODO section of `src/config/README.md` and `public/images/rooms/GALLERY-GUIDE.md` (numbered filenames) lag behind the code. Open work is listed in `TODO.local.md`, a git-ignored file that exists only on the developer's machine.
