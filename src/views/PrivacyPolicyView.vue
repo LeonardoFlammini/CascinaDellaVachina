@@ -10,14 +10,16 @@
     <div class="container">
       <div class="privacy-content">
         <div class="last-update">
-          Ultimo aggiornamento: 17 maggio 2026
+          Ultimo aggiornamento: 18 dicembre 2026
         </div>
 
         <section class="privacy-section">
           <h2>1. Titolare del Trattamento</h2>
           <p>
-            Il Titolare del trattamento dei dati personali è <strong>{{ siteConfig.name }}</strong>,<br>
-            con sede in {{ getFullAddress() }}<br>
+            Il Titolare del trattamento dei dati personali è <strong>{{ siteConfig.company.legalName }}</strong>
+            (gestore di {{ siteConfig.name }}),<br>
+            con sede legale in {{ getCompanyAddress() }}<br>
+            P. IVA {{ siteConfig.company.vatNumber }} · C.F. {{ siteConfig.company.taxCode }}<br>
             Email: <a :href="getEmailLink()">{{ siteConfig.contact.email }}</a><br>
             Telefono: <a :href="getPhoneLink()">{{ siteConfig.contact.phone }}</a>
           </p>
@@ -229,7 +231,8 @@
           <div class="contact-info">
             <p><strong>Email:</strong> <a :href="getEmailLink()">{{ siteConfig.contact.email }}</a></p>
             <p><strong>Telefono:</strong> <a :href="getPhoneLink()">{{ siteConfig.contact.phone }}</a></p>
-            <p><strong>Indirizzo:</strong> {{ getFullAddress() }}</p>
+            <p><strong>Sede legale:</strong> {{ getCompanyAddress() }}</p>
+            <p><strong>Struttura:</strong> {{ getFullAddress() }}</p>
           </div>
         </section>
 
@@ -242,7 +245,7 @@
 </template>
 
 <script setup>
-import { siteConfig, getFullAddress, getPhoneLink, getEmailLink } from '@/config/siteConfig'
+import { siteConfig, getFullAddress, getCompanyAddress, getPhoneLink, getEmailLink } from '@/config/siteConfig'
 </script>
 
 <style scoped>

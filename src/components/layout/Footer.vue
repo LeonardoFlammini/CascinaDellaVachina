@@ -42,7 +42,10 @@
       </div>
       
       <div class="footer-bottom">
-        <!-- <p>&copy; {{ currentYear }} {{ siteConfig.name }}. Tutti i diritti riservati.</p> -->
+        <p class="footer-legal">
+          &copy; {{ currentYear }} {{ siteConfig.company.legalName }} · {{ getCompanyAddress() }}<br>
+          P. IVA {{ siteConfig.company.vatNumber }} · C.F. {{ siteConfig.company.taxCode }}
+        </p>
          <p>Made with ❤️ by Leonardo Flammini dev</p>
       </div>
     </div>
@@ -51,7 +54,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import { siteConfig, getPhoneLink, getEmailLink, getFullAddress, getWhatsAppLink } from '@/config/siteConfig'
+import { siteConfig, getPhoneLink, getEmailLink, getFullAddress, getCompanyAddress, getWhatsAppLink } from '@/config/siteConfig'
 
 const currentYear = computed(() => new Date().getFullYear())
 </script>
@@ -160,5 +163,10 @@ const currentYear = computed(() => new Date().getFullYear())
 .footer-bottom p {
   margin: 0;
   opacity: 0.8;
+}
+
+.footer-legal {
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem !important;
 }
 </style>

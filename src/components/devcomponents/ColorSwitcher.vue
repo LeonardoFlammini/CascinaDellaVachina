@@ -24,13 +24,13 @@ import css3 from '@/styles/colors3.css?raw'
 import css4 from '@/styles/colors4.css?raw'
 
 const palettes = [
-  { id: 1, name: 'Verde (default)', primary: '#42b983', css: css1 },
+  { id: 1, name: 'Verde', primary: '#42b983', css: css1 },
   { id: 2, name: 'Rustico Caldo',   primary: '#cf6332', css: css2 },
   { id: 3, name: 'Paprika & Mauve', primary: '#e4572e', css: css3 },
-  { id: 4, name: 'Blu & Ferro',     primary: '#eb4511', css: css4 },
+  { id: 4, name: 'Blu & Ferro (default)', primary: '#eb4511', css: css4 },
 ]
 
-const activePalette = ref(1)
+const activePalette = ref(4)
 
 function switchPalette(palette) {
   activePalette.value = palette.id

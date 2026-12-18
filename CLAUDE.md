@@ -31,7 +31,7 @@ There is no linter, formatter or test suite; `npm run build` is the only automat
 
 ## Architecture
 
-**Content.** `src/config/siteConfig.js` is the source for contacts, address, hours, policies, services, attractions and gallery category order, plus the `tel:`/`mailto:`/WhatsApp link helpers. Room data is not in it:
+**Content.** `src/config/siteConfig.js` is the source for contacts, address, hours, policies, services, attractions and gallery category order, the legal entity data (`company`: name, registered office, VAT and tax code, used by the privacy policy and footer), plus the `tel:`/`mailto:`/WhatsApp link helpers. Room data is not in it:
 
 - The room list (description, capacity, amenities, price, cover image filename) is an array in `RoomsView.vue`.
 - Each room has its own near-identical view (`<Name>RoomView.vue`) with hardcoded content. A change to room page layout or styling must be applied to all of them.
@@ -45,9 +45,9 @@ Routes set `meta.title`, which a router guard copies to `document.title`. Unknow
 - `RoomsView.vue` picks covers by filename suffix across all of `rooms/`.
 - `GalleryView.vue` builds categories from the top-level folder name (`rooms` is shown as "Camere"), ordered by `siteConfig.galleryCategories`; it skips `hero/` and drops repeated filenames.
 
-**Styling.** `src/style.css` imports the design tokens in `src/styles/` (`colors.css`, `typography.css`, `interactions.css`); components use scoped styles with those CSS variables. Hover "float" effects (`translateY`) are only for clickable elements.
+**Styling.** `src/style.css` imports the design tokens in `src/styles/` (`colors4.css` "Blu & Ferro" as the active palette, `typography.css`, `interactions.css`); components use scoped styles with those CSS variables. Hover "float" effects (`translateY`) are only for clickable elements.
 
-`colors2.css`–`colors4.css` are candidate palettes. `components/devcomponents/ColorSwitcher.vue`, mounted in `App.vue` with a `.dev-offset` spacer, swaps them at runtime. It is a preview tool with no dev-only guard, so it also appears in production builds. A color token added to `colors.css` needs to be added to the other three palettes too.
+`colors.css` (green) and `colors2.css`–`colors3.css` are alternative palettes. `components/devcomponents/ColorSwitcher.vue`, mounted in `App.vue` with a `.dev-offset` spacer, swaps them at runtime. It is a preview tool with no dev-only guard, so it also appears in production builds. A color token added to the active palette needs to be added to the other three too.
 
 **Consent.** `CookieBanner.vue` stores consent in `localStorage`; `LocationView.vue` loads the Google Maps iframe only after separate consent. Changes to third-party services or data collection should be reflected in `PrivacyPolicyView.vue`.
 

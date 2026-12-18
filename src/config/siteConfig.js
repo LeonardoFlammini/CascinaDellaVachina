@@ -13,6 +13,17 @@ export const siteConfig = {
   tagline: 'Il tuo B&B nel cuore della campagna',
   description: 'Bed & breakfast immerso nella natura, dove tradizione e comfort si incontrano per offrirvi un\'esperienza unica.',
   
+  // ========== DATI SOCIETÀ (titolare, privacy policy, footer) ==========
+  company: {
+    legalName: 'Azienda Agricola Mostarda Maria Cristina',
+    street: 'Via Fonte Giovannone, 4',
+    postalCode: '02018',
+    city: 'Poggio Bustone',
+    province: 'RI',
+    vatNumber: '01037350574', // Partita IVA
+    taxCode: 'MSTMCR73L64H282S' // Codice fiscale
+  },
+
   // ========== CONTATTI ==========
   contact: {
     phone: '+39 348 5240803',
@@ -266,6 +277,12 @@ export const siteConfig = {
 // Helper function per formattare l'indirizzo completo
 export const getFullAddress = () => {
   const { street, postalCode, city, province } = siteConfig.address
+  return `${street}, ${postalCode} ${city} (${province})`
+}
+
+// Helper function per la sede legale della società
+export const getCompanyAddress = () => {
+  const { street, postalCode, city, province } = siteConfig.company
   return `${street}, ${postalCode} ${city} (${province})`
 }
 
