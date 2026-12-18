@@ -61,11 +61,11 @@ const currentYear = computed(() => new Date().getFullYear())
 
 <style scoped>
 .footer {
-  width: 100%;
   background-color: var(--color-bg-dark);
   color: #fff;
   padding: 3rem 0 1rem;
-  margin-top: 4rem;
+  margin: 4rem 1rem 1rem;
+  border-radius: 2rem;
 }
 
 .footer-content {
@@ -81,6 +81,7 @@ const currentYear = computed(() => new Date().getFullYear())
 }
 
 .footer-section h4 {
+  color: var(--color-primary);
   margin-top: 0;
   margin-bottom: 1rem;
 }

@@ -15,7 +15,7 @@
         >
           <div class="room-card">
             <div class="room-image">
-              <img :src="room.image" :alt="room.name">
+              <LazyImg :src="room.image" :alt="room.name" fill />
             </div>
             <div class="room-content">
               <h3>{{ room.name }}</h3>
@@ -50,6 +50,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import LazyImg from '@/components/LazyImg.vue'
 
 // Carica tutte le immagini rooms tramite Vite (gestisce base URL e hash automaticamente)
 const allRoomImages = import.meta.glob(
@@ -128,7 +129,7 @@ const rooms = ref([
 
 <style scoped>
 .page-header {
-  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
     url('/images/rooms/francesco/camera-francesco-letto.jpeg') center/cover;
   color: white;
   text-align: center;
@@ -167,7 +168,7 @@ const rooms = ref([
 
 .room-card {
   background: white;
-  border-radius: 10px;
+  border-radius: 1.25rem;
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   display: grid;

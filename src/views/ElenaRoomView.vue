@@ -10,7 +10,7 @@
       <section class="gallery-section">
         <div class="masonry-grid">
           <div class="masonry-item" v-for="(image, index) in roomImages" :key="index">
-            <img :src="image.src" :alt="image.alt">
+            <LazyImg :src="image.src" :alt="image.alt" />
           </div>
         </div>
       </section>
@@ -124,6 +124,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
+import LazyImg from '@/components/LazyImg.vue'
 import siteConfig from '@/config/siteConfig'
 
 // Carica dinamicamente tutte le immagini dalla cartella elena
@@ -172,7 +173,7 @@ const roomImages = computed(() => {
   break-inside: avoid;
   margin-bottom: 1rem;
   background: white;
-  border-radius: 10px;
+  border-radius: 1.25rem;
   overflow: hidden;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s, box-shadow 0.3s;
@@ -235,7 +236,7 @@ const roomImages = computed(() => {
   gap: 1rem;
   padding: 1.5rem;
   background: var(--color-bg-secondary);
-  border-radius: 10px;
+  border-radius: 1.25rem;
 }
 
 .feature-item .icon {
@@ -278,7 +279,7 @@ const roomImages = computed(() => {
 .info-box {
   background: var(--color-bg-secondary);
   padding: 1.5rem;
-  border-radius: 10px;
+  border-radius: 1.25rem;
   text-align: center;
 }
 
@@ -343,7 +344,7 @@ const roomImages = computed(() => {
   color: white;
   text-decoration: none;
   text-align: center;
-  border-radius: 10px;
+  border-radius: 1.25rem;
   font-weight: 600;
   font-size: 1.1rem;
   transition: background-color 0.3s;
@@ -390,7 +391,7 @@ const roomImages = computed(() => {
   color: var(--color-primary);
   text-decoration: none;
   border: 2px solid var(--color-primary);
-  border-radius: 10px;
+  border-radius: 1.25rem;
   font-weight: 600;
   transition: all 0.3s;
 }
@@ -412,7 +413,7 @@ const roomImages = computed(() => {
   color: var(--color-primary);
   text-decoration: none;
   border: 2px solid var(--color-primary);
-  border-radius: 10px;
+  border-radius: 1.25rem;
   font-weight: 600;
   transition: all 0.3s;
 }

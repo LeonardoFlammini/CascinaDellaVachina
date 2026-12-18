@@ -37,7 +37,7 @@
               :src="siteConfig.address.mapEmbedUrl"
               width="100%"
               height="450"
-              style="border:0; border-radius: 10px;"
+              style="border:0; border-radius: 1.25rem;"
               allowfullscreen=""
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade">
@@ -134,7 +134,7 @@ const distances = siteConfig.distances
 
 <style scoped>
 .page-header {
-  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
     url('https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
   color: white;
   text-align: center;
@@ -188,7 +188,7 @@ h2 {
 
 .map-consent-placeholder {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 10px;
+  border-radius: 1.25rem;
   padding: 4rem 2rem;
   text-align: center;
   min-height: 450px;
@@ -271,7 +271,7 @@ h2 {
   align-items: start;
   background: white;
   padding: 1.5rem;
-  border-radius: 10px;
+  border-radius: 1.25rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
@@ -299,7 +299,7 @@ h2 {
 .attraction-card {
   background: white;
   padding: 2rem;
-  border-radius: 10px;
+  border-radius: 1.25rem;
   text-align: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
@@ -328,7 +328,7 @@ h2 {
 .distances-section {
   background: var(--color-bg-secondary);
   padding: 3rem;
-  border-radius: 10px;
+  border-radius: 1.25rem;
 }
 
 .distances-grid {

@@ -254,7 +254,7 @@ import { siteConfig, getFullAddress, getCompanyAddress, getPhoneLink, getEmailLi
 }
 
 .page-header {
-  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
               url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200') center/cover;
   color: white;
   padding: 4rem 0;

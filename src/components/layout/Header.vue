@@ -19,7 +19,7 @@
           <router-link to="/servizi" class="nav-link" @click="closeMenu">Servizi</router-link>
           <router-link to="/dove-siamo" class="nav-link" @click="closeMenu">Dove Siamo</router-link>
           <router-link to="/galleria" class="nav-link" @click="closeMenu">Galleria</router-link>
-          <router-link to="/contatti" class="nav-link" @click="closeMenu">Contatti</router-link>
+          <router-link to="/contatti" class="nav-link" @click="closeMenu">Prenota</router-link>
         </nav>
       </div>
     </div>
@@ -43,11 +43,17 @@ const closeMenu = () => {
 <style scoped>
 .header {
   width: 100%;
-  background-color: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 0.75rem 1rem 0;
   position: sticky;
   top: 0;
   z-index: 100;
+}
+
+/* Barra flottante arrotondata */
+.header > .container {
+  background-color: #fff;
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
 .header-content {
@@ -143,6 +149,8 @@ const closeMenu = () => {
     background: white;
     flex-direction: column;
     gap: 0;
+    margin-top: 0.5rem;
+    border-radius: 1.25rem;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     max-height: 0;
     overflow: hidden;

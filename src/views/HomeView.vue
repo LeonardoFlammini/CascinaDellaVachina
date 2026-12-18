@@ -78,7 +78,7 @@
 <style scoped>
 .hero {
   height: 500px;
-  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)),
+  background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)),
     url('/images/hero/cancello-aperto.jpeg') center/cover;
   display: flex;
   align-items: center;
@@ -135,6 +135,8 @@
 
 .about {
   background-color: var(--color-bg-secondary);
+  margin: 2rem 1rem 0;
+  border-radius: 2rem;
 }
 
 .about p {
@@ -156,7 +158,7 @@
 .highlight-card {
   background: white;
   padding: 2rem;
-  border-radius: 10px;
+  border-radius: 1.25rem;
   text-align: center;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
@@ -177,6 +179,8 @@
 }
 
 .cta-section {
+  margin: 0 1rem;
+  border-radius: 2rem;
   background-color: var(--color-bg-dark);
   color: white;
   text-align: center;

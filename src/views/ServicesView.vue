@@ -50,7 +50,7 @@ const services = siteConfig.services
 
 <style scoped>
 .page-header {
-  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
     url('/images/location/sala-colazioni-vista-laterale.jpeg') center/cover;
   color: white;
   text-align: center;
@@ -86,7 +86,7 @@ const services = siteConfig.services
 .service-card {
   background: white;
   padding: 2rem;
-  border-radius: 10px;
+  border-radius: 1.25rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
@@ -131,7 +131,7 @@ const services = siteConfig.services
 .info-section {
   background-color: var(--color-bg-secondary);
   padding: 3rem;
-  border-radius: 10px;
+  border-radius: 1.25rem;
   margin-top: 3rem;
 }
 

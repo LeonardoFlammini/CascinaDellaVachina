@@ -6,6 +6,13 @@
     </div>
 
     <div class="container">
+      <template v-if="siteConfig.booking.url">
+        <a :href="siteConfig.booking.url" target="_blank" rel="noopener" class="social-btn booking booking-cta">
+          <span>🏨 Prenota su Booking.com</span>
+        </a>
+        <div class="divider"><span>oppure</span></div>
+      </template>
+
       <div class="contacts-grid">
         <!-- Contact Information -->
         <section class="contact-info">
@@ -241,7 +248,7 @@ const handleSubmit = async () => {
 
 <style scoped>
 .page-header {
-  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
     url('https://images.unsplash.com/photo-1596524430615-b46475ddff6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
   color: white;
   text-align: center;
@@ -288,7 +295,7 @@ h2 {
 .info-card {
   background: white;
   padding: 1.5rem;
-  border-radius: 10px;
+  border-radius: 1.25rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   text-align: center;
 }
@@ -330,7 +337,7 @@ h2 {
 .social-section {
   background: var(--color-bg-secondary);
   padding: 2rem;
-  border-radius: 10px;
+  border-radius: 1.25rem;
   text-align: center;
 }
 
@@ -372,11 +379,37 @@ h2 {
 .facebook { background-color: #1877f2; }
 .instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
 .tripadvisor { background-color: #00af87; }
+.booking { background-color: #003580; }
+
+.booking-cta {
+  width: 100%;
+  padding: 1.4rem;
+  font-size: 1.3rem;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0 3rem;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.9rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
 
 .contact-form {
   background: white;
   padding: 2rem;
-  border-radius: 10px;
+  border-radius: 1.25rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 

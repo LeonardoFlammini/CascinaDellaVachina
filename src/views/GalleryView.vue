@@ -19,14 +19,14 @@
       </div>
 
       <!-- Gallery Grid -->
-      <div class="gallery-grid">
+      <div class="gallery-grid" :class="{ loading: !ready }">
         <div 
           v-for="(image, index) in filteredImages" 
-          :key="index"
+          :key="image.url"
           class="gallery-item"
           @click="openLightbox(index)"
         >
-          <img :src="image.url" :alt="image.title">
+          <LazyImg :src="image.url" :alt="image.title" :hold="!ready" @loaded="loadedCount++" />
           <div class="image-overlay">
             <span class="image-title">{{ image.title }}</span>
           </div>
@@ -46,8 +46,9 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { siteConfig } from '@/config/siteConfig'
+import LazyImg from '@/components/LazyImg.vue'
 
 const selectedCategory = ref('')
 const lightboxOpen = ref(false)
@@ -151,6 +152,23 @@ const filteredImages = computed(() => {
   return images.value.filter(img => img.category === selectedCategory.value)
 })
 
+// Skeleton finché tutte le immagini della tab selezionata sono caricate
+const loadedCount = ref(0)
+const delayDone = ref(!import.meta.env.DEV)
+const ready = computed(() => delayDone.value && loadedCount.value >= filteredImages.value.length)
+
+// Solo in sviluppo (npm run dev): ritardo artificiale per vedere sempre lo skeleton
+watch(selectedCategory, () => { loadedCount.value = 0 })
+if (import.meta.env.DEV) {
+  const DEV_DELAY_MS = 2000
+  const startDelay = () => {
+    delayDone.value = false
+    setTimeout(() => { delayDone.value = true }, DEV_DELAY_MS)
+  }
+  startDelay()
+  watch(selectedCategory, startDelay)
+}
+
 const openLightbox = (index) => {
   currentImageIndex.value = index
   lightboxOpen.value = true
@@ -173,7 +191,7 @@ const prevImage = () => {
 
 <style scoped>
 .page-header {
-  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
     url('/images/gallery/lago-lungo-pontile.jpeg') center/cover;
   color: white;
   text-align: center;
@@ -237,7 +255,7 @@ const prevImage = () => {
 .gallery-item {
   position: relative;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: 1.25rem;
   cursor: pointer;
   break-inside: avoid;
   margin-bottom: 1.5rem;
@@ -251,14 +269,15 @@ const prevImage = () => {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-.gallery-item img {
-  width: 100%;
-  height: auto;
-  display: block;
+.gallery-grid.loading .gallery-item {
+  pointer-events: none;
+}
+
+.gallery-item :deep(img) {
   transition: transform 0.3s;
 }
 
-.gallery-item:hover img {
+.gallery-item:hover :deep(img) {
   transform: scale(1.1);
 }
 
