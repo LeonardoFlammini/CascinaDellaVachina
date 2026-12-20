@@ -42,6 +42,10 @@
       </div>
       
       <div class="footer-bottom">
+        <nav class="footer-links" aria-label="Informazioni legali">
+          <router-link to="/privacy-policy">Privacy Policy</router-link>
+          <router-link to="/privacy-policy#cookie">Cookie Policy</router-link>
+        </nav>
         <p class="footer-legal">
           &copy; {{ currentYear }} {{ siteConfig.company.legalName }} · {{ getCompanyAddress() }}<br>
           P. IVA {{ siteConfig.company.vatNumber }} · C.F. {{ siteConfig.company.taxCode }}
@@ -164,6 +168,13 @@ const currentYear = computed(() => new Date().getFullYear())
 .footer-bottom p {
   margin: 0;
   opacity: 0.8;
+}
+
+.footer-bottom .footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .footer-legal {

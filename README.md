@@ -22,21 +22,21 @@ Sito web ufficiale del Bed & Breakfast **Cascina della Vachina**, realizzato con
 ```
 src/
 ├── config/
-│   └── siteConfig.js        # Configurazione centralizzata (contatti, orari, servizi...)
+│   ├── siteConfig.js         # Configurazione centralizzata (contatti, orari, servizi...)
+│   └── rooms.js              # Dati delle camere (lista, dettaglio e rotte)
 ├── views/
 │   ├── HomeView.vue
 │   ├── RoomsView.vue         # Lista camere
-│   ├── ChiaraRoomView.vue    # Dettaglio camera Chiara
-│   ├── ElenaRoomView.vue     # Dettaglio camera Elena
-│   ├── GiovannaRoomView.vue  # Dettaglio camera Giovanna
-│   ├── FrancescoRoomView.vue # Dettaglio camera Francesco
-│   ├── AliceRoomView.vue     # Dettaglio camera Alice
+│   ├── RoomView.vue          # Dettaglio camera (unico per tutte)
 │   ├── GalleryView.vue       # Galleria fotografica con lightbox
 │   ├── ServicesView.vue      # Servizi offerti
 │   ├── LocationView.vue      # Dove siamo
 │   ├── ContactsView.vue      # Form contatti + info
 │   └── PrivacyPolicyView.vue
 ├── components/
+│   ├── ImageCarousel.vue     # Carosello foto delle camere
+│   ├── LazyImg.vue           # Immagine con skeleton
+│   ├── Lightbox.vue          # Foto a schermo intero (camere e galleria)
 │   └── layout/
 │       ├── Header.vue
 │       └── Footer.vue

@@ -31,17 +31,13 @@ There is no linter, formatter or test suite; `npm run build` is the only automat
 
 ## Architecture
 
-**Content.** `src/config/siteConfig.js` is the source for contacts, address, hours, policies, services, attractions and gallery category order, the legal entity data (`company`: name, registered office, VAT and tax code, used by the privacy policy and footer), plus the `tel:`/`mailto:`/WhatsApp link helpers. Room data is not in it:
-
-- The room list (description, capacity, amenities, price, cover image filename) is an array in `RoomsView.vue`.
-- Each room has its own near-identical view (`<Name>RoomView.vue`) with hardcoded content. A change to room page layout or styling must be applied to all of them.
-- Adding a room means a new view, a route in `src/router/index.js`, an entry in `RoomsView.vue` and a folder in `public/images/rooms/<slug>/`.
+**Content.** `src/config/siteConfig.js` is the source for contacts, address, hours, policies, services, attractions and gallery category order, the legal entity data (`company`: name, registered office, VAT and tax code, used by the privacy policy and footer), plus the `tel:`/`mailto:`/WhatsApp link helpers. Room data is in `src/config/rooms.js`, which drives the room list (`RoomsView.vue`), the single detail view (`RoomView.vue`, photos shown by `components/ImageCarousel.vue`) and the `/camere/<slug>` routes. Adding a room means an entry there and a folder in `public/images/rooms/<slug>/`.
 
 Routes set `meta.title`, which a router guard copies to `document.title`. Unknown paths redirect to `/`.
 
 **Images.** Views discover photos with `import.meta.glob('/public/images/...', { query: '?url' })`, so the build emits them as hashed files under `assets/`. CSS hero backgrounds instead use plain `/images/...` URLs, so renaming or moving a photo can break either kind of reference.
 
-- Room pages show every image in their folder, ordered by the first number in the filename.
+- The room page shows every image in their folder, `camera-<slug>-letto.jpeg` first, then by the first number in the filename.
 - `RoomsView.vue` picks covers by filename suffix across all of `rooms/`.
 - `GalleryView.vue` builds categories from the top-level folder name (`rooms` is shown as "Camere"), ordered by `siteConfig.galleryCategories`; it skips `hero/` and drops repeated filenames.
 

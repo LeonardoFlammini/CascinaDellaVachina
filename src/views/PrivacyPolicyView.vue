@@ -68,7 +68,7 @@
           </div>
         </section>
 
-        <section class="privacy-section">
+        <section id="cookie" class="privacy-section">
           <h2>4. Cookie e Tecnologie di Tracciamento</h2>
           
           <h3>4.1 Cookie Tecnici</h3>
@@ -289,6 +289,11 @@ import { siteConfig, getFullAddress, getCompanyAddress, getPhoneLink, getEmailLi
   font-size: 0.9rem;
   color: var(--color-text-secondary);
   font-style: italic;
+}
+
+/* Link diretto a #cookie: lo scorrimento nativo del browser ignora l'offset del router */
+#cookie {
+  scroll-margin-top: 150px;
 }
 
 .privacy-section {

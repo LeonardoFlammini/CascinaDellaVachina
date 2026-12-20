@@ -1,76 +1,43 @@
-﻿<template>
-  <div class="room-detail">
-    <div class="room-header">
-      <div class="container">
-        <h1>Camera Giovanna</h1>
+<template>
+  <div v-if="room" class="room-detail">
+    <header class="container room-title">
+      <router-link :to="{ path: '/camere', hash: `#${room.slug}` }" class="back-arrow" aria-label="Torna alle camere">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
+      </router-link>
+      <div>
+        <h1>{{ room.name }}</h1>
+        <p>{{ room.summary }}</p>
       </div>
-    </div>
+    </header>
 
     <div class="container">
       <section class="gallery-section">
-        <div class="masonry-grid">
-          <div class="masonry-item" v-for="(image, index) in roomImages" :key="index">
-            <LazyImg :src="image.src" :alt="image.alt" />
-          </div>
-        </div>
+        <ImageCarousel :key="room.slug" :images="roomImages" :label="`Foto di ${room.name}`" />
       </section>
       <div class="room-main">
         <div class="room-info">
           <section class="section">
             <h2>Descrizione</h2>
-            <p>
-              La Camera Giovanna è una camera briosa e luminosa, perfetta per coppie che desiderano 
-              un ambiente vivace e accogliente. Con i suoi colori allegri e la luce naturale che 
-              pervade gli spazi, questa camera offre un'atmosfera piacevole e rilassante per il vostro soggiorno.
-            </p>
+            <p>{{ room.description }}</p>
           </section>
 
           <section class="section">
             <h2>Caratteristiche</h2>
             <div class="features-grid">
-              <div class="feature-item">
-                <span class="icon">👥</span>
+              <div v-for="feature in room.features" :key="feature.label" class="feature-item">
+                <span class="icon">{{ feature.icon }}</span>
                 <div>
-                  <strong>Capacità</strong>
-                  <p>2 persone</p>
+                  <strong>{{ feature.label }}</strong>
+                  <p>{{ feature.value }}</p>
                 </div>
               </div>
-              <div class="feature-item">
-                <span class="icon">🛏️</span>
-                <div>
-                  <strong>Letto</strong>
-                  <p>Letto matrimoniale</p>
-                </div>
-              </div>
-              <div class="feature-item">
-                <span class="icon">🚿</span>
-                <div>
-                  <strong>Bagno</strong>
-                  <p>Bagno privato finestrato</p>
-                </div>
-              </div>
-              <!-- <div class="feature-item">
-                <span class="icon">📏</span>
-                <div>
-                  <strong>Dimensione</strong>
-                  <p>24 m²</p>
-                </div>
-              </div> -->
             </div>
           </section>
 
           <section class="section">
             <h2>Servizi</h2>
             <div class="amenities-list">
-              <span class="amenity">Wi-Fi gratuito</span>
-              <span class="amenity">TV</span>
-              <span class="amenity">Aria condizionata</span>
-              <span class="amenity">Armadio</span>
-              <span class="amenity">Scrivania</span>
-              <span class="amenity">Mini frigo</span>
-              <span class="amenity">Bagno finestrato</span>
-              <span class="amenity">Asciugacapelli</span>
-              <span class="amenity">Set cortesia</span>
+              <span v-for="amenity in room.amenities" :key="amenity" class="amenity">{{ amenity }}</span>
             </div>
           </section>
 
@@ -97,7 +64,7 @@
           <div class="price-card">
             <div class="price-header">
               <span class="price-label">Da</span>
-              <span class="price-amount">60€</span>
+              <span class="price-amount">{{ room.price }}€</span>
               <span class="price-period">per notte</span>
             </div>
             <router-link to="/contatti" class="btn-book-now">Prenota ora</router-link>
@@ -117,84 +84,110 @@
       </div>
 
       <section class="section back-section">
-        <router-link to="/camere" class="btn-back">← Torna alle camere</router-link>
+        <router-link :to="{ path: '/camere', hash: `#${room.slug}` }" class="btn-back">← Torna alle camere</router-link>
       </section>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
-import LazyImg from '@/components/LazyImg.vue'
+import { computed } from 'vue'
+import ImageCarousel from '@/components/ImageCarousel.vue'
 import siteConfig from '@/config/siteConfig'
+import { rooms } from '@/config/rooms'
 
-// Carica dinamicamente tutte le immagini dalla cartella giovanna
-const imageModules = import.meta.glob('/public/images/rooms/giovanna/*.{jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' })
+const props = defineProps({ slug: { type: String, required: true } })
 
-// Trasforma l'oggetto in un array ordinato
-const roomImages = computed(() => {
-  return Object.entries(imageModules)
+const imageModules = import.meta.glob('/public/images/rooms/*/*.{jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' })
+
+const room = computed(() => rooms.find((r) => r.slug === props.slug))
+
+// Le foto della cartella della camera: prima il letto, poi per numero nel nome file
+const roomImages = computed(() =>
+  Object.entries(imageModules)
+    .filter(([path]) => path.includes(`/rooms/${props.slug}/`))
     .map(([path, url]) => {
       const filename = path.split('/').pop()
       return {
         src: url,
-        alt: `Camera Giovanna - ${filename}`,
-        order: parseInt(filename.match(/\d+/)?.[0] || '999')
+        alt: `${room.value.name} - ${filename}`,
+        // La foto del letto apre il carosello
+        order: filename === `camera-${props.slug}-letto.jpeg` ? 0 : parseInt(filename.match(/\d+/)?.[0] || '999')
       }
     })
     .sort((a, b) => a.order - b.order)
-})
+)
 </script>
 
 <style scoped>
-.room-header {
-  background-color: var(--color-bg-secondary);
-  padding: 3rem 0 2rem;
-  border-bottom: 3px solid var(--color-primary);
-}
-
-.room-header h1 {
-  color: var(--color-text-primary);
-  font-size: 2.5rem;
-  margin: 0;
-  font-weight: 700;
-}
 
 .gallery-section {
   margin-bottom: 3rem;
-  padding-top: 2rem;
-}
-
-.masonry-grid {
-  column-count: 3;
-  column-gap: 1rem;
-}
-
-.masonry-item {
-  break-inside: avoid;
-  margin-bottom: 1rem;
-  background: white;
-  border-radius: 1.25rem;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.masonry-item:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-}
-
-.masonry-item img {
-  width: 100%;
-  height: auto;
-  display: block;
 }
 
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 4rem 20px;
+}
+
+/* Titolo: freccia indietro, nome e una riga; la protagonista è la foto sotto */
+.room-title {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  text-align: left;
+  padding-top: 1.75rem;
+  padding-bottom: 1.25rem;
+}
+
+.room-title h1 {
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.room-title p {
+  margin: 0.25rem 0 0;
+  color: var(--color-text-tertiary);
+}
+
+.back-arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  color: var(--color-text-primary);
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.back-arrow svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.back-arrow:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+
+.back-arrow:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.room-title + .container {
+  padding-top: 0;
 }
 
 .room-main {
@@ -439,20 +432,6 @@ const roomImages = computed(() => {
 
   .info-boxes {
     grid-template-columns: 1fr;
-  }
-
-  .masonry-grid {
-    column-count: 2;
-  }
-
-  .room-header h1 {
-    font-size: 2rem;
-  }
-}
-
-@media (max-width: 576px) {
-  .masonry-grid {
-    column-count: 1;
   }
 }
 </style>

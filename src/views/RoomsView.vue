@@ -9,7 +9,8 @@
       <div class="rooms-grid">
         <router-link 
           v-for="room in rooms" 
-          :key="room.id" 
+          :key="room.slug" 
+          :id="room.slug"
           :to="`/camere/${room.slug}`"
           class="room-card-link"
         >
@@ -19,7 +20,7 @@
             </div>
             <div class="room-content">
               <h3>{{ room.name }}</h3>
-              <p class="room-description">{{ room.description }}</p>
+              <p class="room-description">{{ room.summary }}</p>
               <div class="room-features">
                 <span class="feature">
                   <span class="icon">👥</span> {{ room.capacity }} persone
@@ -32,7 +33,7 @@
                 </span>
               </div>
               <div class="room-amenities">
-                <span v-for="amenity in room.amenities" :key="amenity" class="amenity">
+                <span v-for="amenity in room.cardAmenities" :key="amenity" class="amenity">
                   {{ amenity }}
                 </span>
               </div>
@@ -49,8 +50,16 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
 import LazyImg from '@/components/LazyImg.vue'
+import { rooms as allRooms } from '@/config/rooms'
+import { onMounted } from 'vue'
+import { useRoute } from 'vue-router'
+
+// Tornando da una camera, il focus torna sulla sua card (lo scroll lo fa il router)
+const route = useRoute()
+onMounted(() => {
+  if (route.hash) document.getElementById(route.hash.slice(1))?.focus({ preventScroll: true })
+})
 
 // Carica tutte le immagini rooms tramite Vite (gestisce base URL e hash automaticamente)
 const allRoomImages = import.meta.glob(
@@ -63,68 +72,7 @@ function getRoomImage(filename) {
   return entry ? entry[1] : ''
 }
 
-const rooms = ref([
-  {
-    id: 1,
-    slug: 'chiara',
-    name: 'Camera Chiara',
-    description: 'Camera luminosa e accogliente con vista sul giardino, perfetta per coppie.',
-    capacity: 2,
-    beds: 'Letto matrimoniale',
-    bathroom: 'Bagno privato',
-    amenities: ['Wi-Fi', 'TV', 'Aria condizionata', 'Armadio','Camera accessibile per persone con disabilità', 'Bagno finestrato', 'Scrivania'],
-    price: 60,
-    image: getRoomImage('camera-chiara-letto.jpeg')
-  },
-  {
-    id: 2,
-    slug: 'elena',
-    name: 'Camera Elena',
-    description: 'Elegante camera doppia con arredi raffinati e atmosfera rilassante.',
-    capacity: 2,
-    beds: 'Letto matrimoniale',
-    bathroom: 'Bagno privato',
-    amenities: ['Wi-Fi', 'TV', 'Aria condizionata', 'Armadio','Camera accessibile per persone con disabilità','Scrivania'],
-    price: 60,
-    image: getRoomImage('camera-elena-letto.jpeg')
-  },
-  {
-    id: 3,
-    slug: 'giovanna',
-    name: 'Camera Giovanna',
-    description: 'Briosa e luminosa camera ideale per coppie.',
-    capacity: 4,
-    beds: 'Letto matrimoniale',
-    bathroom: 'Bagno privato',
-    amenities: ['Wi-Fi', 'TV', 'Aria condizionata', 'Armadio','Scrivania', 'Mini frigo', 'Bagno finestrato'],
-    price: 60,
-    image: getRoomImage('camera-giovanna-letto.jpeg')
-  },
-  {
-    id: 4,
-    slug: 'francesco',
-    name: 'Camera Francesco',
-    description: 'Camera spaziosa con letti confortevoli, ideale per famiglie o gruppi.',
-    capacity: 4,
-    beds: 'Letto matrimoniale e 2 letti singoli',
-    bathroom: 'Bagno privato',
-    amenities: ['Wi-Fi', 'TV', 'Aria condizionata', 'Armadio','Scrivania', 'Mini frigo', 'Zona Giorno', 'Affaccio Cortile'],
-    price: 104,
-    image: getRoomImage('camera-francesco-vista-laterale.jpeg')
-  },
-  {
-    id: 5,
-    slug: 'alice',
-    name: 'Camera Alice',
-    description: 'Briosa e luminosa camera ideale per coppie.',
-    capacity: 2,
-    beds: 'Letto matrimoniale',
-    bathroom: 'Bagno privato',
-    amenities: ['Wi-Fi', 'TV', 'Aria condizionata', 'Armadio','Scrivania', 'Mini frigo', 'Bagno finestrato'],
-    price: 60,
-    image: getRoomImage('camera-alice-letto-2.jpeg')
-  }
-])
+const rooms = allRooms.map((room) => ({ ...room, image: getRoomImage(room.cover) }))
 </script>
 
 <style scoped>
@@ -161,6 +109,7 @@ const rooms = ref([
 }
 
 .room-card-link {
+  scroll-margin-top: 150px; /* barra palette + header fisso */
   text-decoration: none;
   color: inherit;
   display: block;
