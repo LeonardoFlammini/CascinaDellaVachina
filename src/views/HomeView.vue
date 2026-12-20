@@ -104,16 +104,16 @@
 .cta-button {
   display: inline-block;
   padding: 1rem 2rem;
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-dark);
   color: white;
   text-decoration: none;
-  border-radius: 5px;
+  border-radius: var(--radius-md);
   font-weight: 600;
   transition: background-color 0.3s;
 }
 
 .cta-button:hover {
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-primary-darker);
 }
 
 .section {
@@ -136,7 +136,7 @@
 .about {
   background-color: var(--color-bg-secondary);
   margin: 2rem 1rem 0;
-  border-radius: 2rem;
+  border-radius: var(--radius-2xl);
 }
 
 .about p {
@@ -158,7 +158,7 @@
 .highlight-card {
   background: white;
   padding: 2rem;
-  border-radius: 1.25rem;
+  border-radius: var(--radius-lg);
   text-align: center;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
@@ -180,7 +180,7 @@
 
 .cta-section {
   margin: 0 1rem;
-  border-radius: 2rem;
+  border-radius: var(--radius-2xl);
   background-color: var(--color-bg-dark);
   color: white;
   text-align: center;

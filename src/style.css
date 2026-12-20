@@ -304,6 +304,6 @@ button, input, select, textarea {
   position: relative;
   z-index: 1; /* sopra il contenuto, così l'ombra resta visibile */
   margin: 0.75rem 1rem 0;
-  border-radius: 2rem;
+  border-radius: var(--radius-2xl);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
 }

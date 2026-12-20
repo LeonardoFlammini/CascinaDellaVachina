@@ -339,7 +339,7 @@ import { siteConfig, getFullAddress, getCompanyAddress, getPhoneLink, getEmailLi
 }
 
 .privacy-section a {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   text-decoration: none;
   font-weight: 600;
 }
@@ -352,7 +352,7 @@ import { siteConfig, getFullAddress, getCompanyAddress, getPhoneLink, getEmailLi
 .warning-box,
 .contact-box {
   padding: 1.5rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   margin: 1.5rem 0;
 }
 
@@ -396,13 +396,13 @@ import { siteConfig, getFullAddress, getCompanyAddress, getPhoneLink, getEmailLi
 .right-card {
   background: white;
   padding: 1.5rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   border-left: 4px solid var(--color-primary);
 }
 
 .right-card h4 {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   margin-bottom: 0.5rem;
   font-size: 1.1rem;
 }
@@ -416,7 +416,7 @@ import { siteConfig, getFullAddress, getCompanyAddress, getPhoneLink, getEmailLi
 .contact-info {
   background: var(--color-bg-secondary);
   padding: 1.5rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   margin-top: 1rem;
 }
 
@@ -434,17 +434,17 @@ import { siteConfig, getFullAddress, getCompanyAddress, getPhoneLink, getEmailLi
 
 .btn-primary {
   display: inline-block;
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-dark);
   color: white;
   padding: 0.8rem 2rem;
-  border-radius: 5px;
+  border-radius: var(--radius-md);
   text-decoration: none;
   font-weight: 600;
   transition: background-color 0.3s, transform 0.3s;
 }
 
 .btn-primary:hover {
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-primary-darker);
   transform: translateY(-2px);
 }
 

@@ -37,7 +37,7 @@
               :src="siteConfig.address.mapEmbedUrl"
               width="100%"
               height="450"
-              style="border:0; border-radius: 1.25rem;"
+              style="border:0; border-radius: var(--radius-lg);"
               allowfullscreen=""
               loading="lazy"
               referrerpolicy="no-referrer-when-downgrade">
@@ -188,7 +188,7 @@ h2 {
 
 .map-consent-placeholder {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 1.25rem;
+  border-radius: var(--radius-lg);
   padding: 4rem 2rem;
   text-align: center;
   min-height: 450px;
@@ -227,7 +227,7 @@ h2 {
   padding: 1rem 2.5rem;
   font-size: 1.1rem;
   font-weight: 600;
-  border-radius: 50px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   transition: transform 0.3s, box-shadow 0.3s;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
@@ -271,7 +271,7 @@ h2 {
   align-items: start;
   background: white;
   padding: 1.5rem;
-  border-radius: 1.25rem;
+  border-radius: var(--radius-lg);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
@@ -280,7 +280,7 @@ h2 {
 }
 
 .info-item h4 {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   margin-bottom: 0.5rem;
 }
 
@@ -299,7 +299,7 @@ h2 {
 .attraction-card {
   background: white;
   padding: 2rem;
-  border-radius: 1.25rem;
+  border-radius: var(--radius-lg);
   text-align: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
@@ -315,7 +315,7 @@ h2 {
 }
 
 .attraction-card .distance {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   font-weight: 600;
   margin-bottom: 1rem;
 }
@@ -328,7 +328,7 @@ h2 {
 .distances-section {
   background: var(--color-bg-secondary);
   padding: 3rem;
-  border-radius: 1.25rem;
+  border-radius: var(--radius-lg);
 }
 
 .distances-grid {
@@ -360,7 +360,7 @@ h2 {
 }
 
 .distance-value {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   font-weight: 600;
   white-space: nowrap;
 }

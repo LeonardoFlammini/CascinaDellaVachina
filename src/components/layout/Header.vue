@@ -52,7 +52,7 @@ const closeMenu = () => {
 /* Barra flottante arrotondata */
 .header > .container {
   background-color: #fff;
-  border-radius: 1.5rem;
+  border-radius: var(--radius-xl);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
@@ -82,22 +82,22 @@ const closeMenu = () => {
 
 .nav {
   display: flex;
-  gap: 2rem;
+  gap: 0.25rem;
 }
 
 .nav-link {
   text-decoration: none;
   color: var(--color-text-primary);
   font-weight: 500;
-  transition: color 0.3s;
-  padding: 0.5rem 0;
-  border-bottom: 2px solid transparent;
+  transition: color 0.3s, background-color 0.3s;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-md);
 }
 
 .nav-link:hover,
 .nav-link.router-link-active {
-  color: var(--color-primary);
-  border-bottom-color: var(--color-primary);
+  color: var(--color-primary-dark);
+  background-color: var(--color-bg-secondary);
 }
 
 /* Hamburger Menu Button */
@@ -150,7 +150,7 @@ const closeMenu = () => {
     flex-direction: column;
     gap: 0;
     margin-top: 0.5rem;
-    border-radius: 1.25rem;
+    border-radius: var(--radius-lg);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     max-height: 0;
     overflow: hidden;
@@ -163,15 +163,12 @@ const closeMenu = () => {
 
   .nav-link {
     padding: 1rem 1.5rem;
-    border-bottom: 1px solid var(--color-bg-tertiary);
-    border-bottom-color: transparent;
   }
 
   .nav-link:hover,
   .nav-link.router-link-active {
     background-color: var(--color-bg-secondary);
-    color: var(--color-primary);
-    border-bottom-color: transparent;
+    color: var(--color-primary-dark);
   }
 }
 </style>

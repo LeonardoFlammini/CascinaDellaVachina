@@ -295,7 +295,7 @@ h2 {
 .info-card {
   background: white;
   padding: 1.5rem;
-  border-radius: 1.25rem;
+  border-radius: var(--radius-lg);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   text-align: center;
 }
@@ -315,7 +315,7 @@ h2 {
 }
 
 .info-card a {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   text-decoration: none;
   font-weight: 600;
 }
@@ -337,7 +337,7 @@ h2 {
 .social-section {
   background: var(--color-bg-secondary);
   padding: 2rem;
-  border-radius: 1.25rem;
+  border-radius: var(--radius-lg);
   text-align: center;
 }
 
@@ -358,7 +358,7 @@ h2 {
   justify-content: center;
   gap: 0.8rem;
   padding: 1rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   text-decoration: none;
   color: white;
   font-weight: 600;
@@ -409,7 +409,7 @@ h2 {
 .contact-form {
   background: white;
   padding: 2rem;
-  border-radius: 1.25rem;
+  border-radius: var(--radius-lg);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
@@ -435,8 +435,9 @@ h2 {
 .form-group textarea {
   width: 100%;
   padding: 0.8rem;
-  border: 2px solid var(--color-border);
-  border-radius: 5px;
+  border: 2px solid transparent;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
   font-family: inherit;
   font-size: 1rem;
   transition: border-color 0.3s;
@@ -447,6 +448,7 @@ h2 {
 .form-group textarea:focus {
   outline: none;
   border-color: var(--color-primary);
+  background: var(--color-bg-primary);
 }
 
 .form-group.checkbox {
@@ -466,16 +468,16 @@ h2 {
 }
 
 .form-group.checkbox a {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
 }
 
 .submit-btn {
   width: 100%;
   padding: 1rem 2rem;
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-dark);
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: var(--radius-md);
   font-size: 1.1rem;
   font-weight: 600;
   cursor: pointer;
@@ -483,7 +485,7 @@ h2 {
 }
 
 .submit-btn:hover:not(:disabled) {
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-primary-darker);
 }
 
 .submit-btn:disabled {
@@ -497,7 +499,7 @@ h2 {
   color: var(--color-text-secondary);
   background: var(--color-bg-secondary);
   padding: 1rem;
-  border-radius: 5px;
+  border-radius: var(--radius-md);
   border-left: 4px solid var(--color-primary);
 }
 
@@ -506,7 +508,7 @@ h2 {
   padding: 1rem;
   background-color: var(--color-success-light);
   color: var(--color-success-text);
-  border-radius: 5px;
+  border-radius: var(--radius-md);
   text-align: center;
 }
 
@@ -515,7 +517,7 @@ h2 {
   padding: 1rem;
   background-color: var(--color-error-light);
   color: var(--color-error-text);
-  border-radius: 5px;
+  border-radius: var(--radius-md);
   text-align: center;
 }
 

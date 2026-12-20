@@ -1,18 +1,13 @@
 <template>
   <div v-if="room" class="room-detail">
-    <header class="container room-title">
-      <router-link :to="{ path: '/camere', hash: `#${room.slug}` }" class="back-arrow" aria-label="Torna alle camere">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
-      </router-link>
-      <div>
-        <h1>{{ room.name }}</h1>
-        <p>{{ room.summary }}</p>
-      </div>
-    </header>
-
     <div class="container">
       <section class="gallery-section">
-        <ImageCarousel :key="room.slug" :images="roomImages" :label="`Foto di ${room.name}`" />
+        <ImageCarousel :key="room.slug" :images="roomImages" :label="`Foto di ${room.name}`">
+          <router-link :to="{ path: '/camere', hash: `#${room.slug}` }" class="back-arrow" aria-label="Torna alle camere">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
+          </router-link>
+          <h1 class="room-name">{{ room.name }}</h1>
+        </ImageCarousel>
       </section>
       <div class="room-main">
         <div class="room-info">
@@ -84,7 +79,10 @@
       </div>
 
       <section class="section back-section">
-        <router-link :to="{ path: '/camere', hash: `#${room.slug}` }" class="btn-back">← Torna alle camere</router-link>
+        <router-link :to="{ path: '/camere', hash: `#${room.slug}` }" class="btn-back">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
+          Torna alle camere
+        </router-link>
       </section>
     </div>
   </div>
@@ -131,38 +129,39 @@ const roomImages = computed(() =>
   padding: 4rem 20px;
 }
 
-/* Titolo: freccia indietro, nome e una riga; la protagonista è la foto sotto */
-.room-title {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  width: 100%;
-  text-align: left;
-  padding-top: 1.75rem;
-  padding-bottom: 1.25rem;
+/* Freccia indietro e nome camera stanno sopra la foto */
+.room-detail > .container {
+  padding-top: 1.5rem;
 }
 
-.room-title h1 {
-  font-size: clamp(1.75rem, 5vw, 3rem);
-  line-height: 1.1;
-  text-wrap: balance;
+.room-name,
+.back-arrow {
+  position: absolute;
+  left: 1rem;
+  z-index: 1;
+  box-shadow: var(--shadow-lg);
 }
 
-.room-title p {
-  margin: 0.25rem 0 0;
-  color: var(--color-text-tertiary);
+.room-name {
+  bottom: 1rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.6rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
 }
 
 .back-arrow {
-  flex: none;
+  top: 1rem;
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  border: 2px solid var(--color-border);
-  border-radius: 50%;
-  color: var(--color-text-primary);
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-bg-dark);
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .back-arrow svg {
@@ -176,18 +175,13 @@ const roomImages = computed(() =>
 }
 
 .back-arrow:hover {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
+  background: var(--color-primary-dark);
   color: white;
 }
 
 .back-arrow:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 3px;
-}
-
-.room-title + .container {
-  padding-top: 0;
 }
 
 .room-main {
@@ -230,7 +224,7 @@ const roomImages = computed(() =>
   gap: 1rem;
   padding: 1.5rem;
   background: var(--color-bg-secondary);
-  border-radius: 1.25rem;
+  border-radius: var(--radius-lg);
 }
 
 .feature-item .icon {
@@ -256,10 +250,10 @@ const roomImages = computed(() =>
 }
 
 .amenity {
-  background-color: #e8f5e9;
-  color: #2e7d32;
-  padding: 0.7rem 1.2rem;
-  border-radius: 8px;
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-secondary);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
   font-size: 0.95rem;
   font-weight: 500;
 }
@@ -273,7 +267,7 @@ const roomImages = computed(() =>
 .info-box {
   background: var(--color-bg-secondary);
   padding: 1.5rem;
-  border-radius: 1.25rem;
+  border-radius: var(--radius-lg);
   text-align: center;
 }
 
@@ -297,7 +291,7 @@ const roomImages = computed(() =>
 .price-card {
   background: white;
   border: 2px solid var(--color-primary);
-  border-radius: 15px;
+  border-radius: var(--radius-lg);
   padding: 2rem;
   margin-bottom: 1.5rem;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -334,11 +328,11 @@ const roomImages = computed(() =>
   display: block;
   width: 100%;
   padding: 1rem;
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-dark);
   color: white;
   text-decoration: none;
   text-align: center;
-  border-radius: 1.25rem;
+  border-radius: var(--radius-lg);
   font-weight: 600;
   font-size: 1.1rem;
   transition: background-color 0.3s;
@@ -346,7 +340,7 @@ const roomImages = computed(() =>
 }
 
 .btn-book-now:hover {
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-primary-darker);
 }
 
 .price-info {
@@ -362,7 +356,7 @@ const roomImages = computed(() =>
 
 .contact-card {
   background: var(--color-bg-secondary);
-  border-radius: 15px;
+  border-radius: var(--radius-lg);
   padding: 1.5rem;
   text-align: center;
 }
@@ -382,16 +376,16 @@ const roomImages = computed(() =>
   display: inline-block;
   padding: 0.8rem 2rem;
   background-color: white;
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   text-decoration: none;
   border: 2px solid var(--color-primary);
-  border-radius: 1.25rem;
+  border-radius: var(--radius-lg);
   font-weight: 600;
   transition: all 0.3s;
 }
 
 .btn-contact:hover {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-dark);
   color: white;
 }
 
@@ -402,18 +396,21 @@ const roomImages = computed(() =>
 }
 
 .btn-back {
-  display: inline-block;
-  padding: 0.8rem 2rem;
-  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  background: var(--color-bg-tertiary);
+  color: var(--color-bg-dark);
   text-decoration: none;
-  border: 2px solid var(--color-primary);
-  border-radius: 1.25rem;
+  border-radius: var(--radius-md);
   font-weight: 600;
-  transition: all 0.3s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .btn-back:hover {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-dark);
   color: white;
 }
 

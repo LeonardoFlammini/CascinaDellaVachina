@@ -11,6 +11,8 @@
         <button 
           v-for="category in categories" 
           :key="category"
+          type="button"
+          :aria-pressed="selectedCategory === category"
           @click="selectedCategory = category"
           :class="['filter-btn', { active: selectedCategory === category }]"
         >
@@ -205,30 +207,34 @@ const openLightbox = (index) => {
 .filters {
   display: flex;
   justify-content: center;
-  gap: 1rem;
-  margin-bottom: 3rem;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 3rem;
+  padding: 6px;
   flex-wrap: wrap;
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-lg);
 }
 
 .filter-btn {
-  padding: 0.8rem 1.5rem;
-  border: 2px solid var(--color-border);
-  background: white;
+  min-height: 44px;
+  padding: 0 1.5rem;
+  border: none;
+  background: transparent;
   color: var(--color-text-secondary);
-  border-radius: 25px;
+  border-radius: calc(var(--radius-lg) - 6px);
   cursor: pointer;
-  transition: all 0.3s;
+  transition: background-color 0.2s, color 0.2s;
   font-weight: 500;
 }
 
 .filter-btn:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
+  background: var(--color-bg-primary);
 }
 
 .filter-btn.active {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
+  background-color: var(--color-primary-dark);
   color: white;
 }
 
@@ -240,7 +246,7 @@ const openLightbox = (index) => {
 .gallery-item {
   position: relative;
   overflow: hidden;
-  border-radius: 1.25rem;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   break-inside: avoid;
   margin-bottom: 1.5rem;

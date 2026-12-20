@@ -65,7 +65,7 @@ onBeforeUnmount(() => { document.body.style.overflow = '' })
   max-width: 90%;
   max-height: 80vh;
   object-fit: contain;
-  border-radius: 5px;
+  border-radius: var(--radius-md);
 }
 
 .close-btn {
@@ -124,7 +124,7 @@ onBeforeUnmount(() => { document.body.style.overflow = '' })
   white-space: nowrap;
   background: rgba(0, 0, 0, 0.7);
   padding: 1rem 2rem;
-  border-radius: 5px;
+  border-radius: var(--radius-md);
 }
 
 @media (max-width: 768px) {

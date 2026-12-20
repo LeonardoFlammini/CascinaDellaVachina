@@ -86,7 +86,7 @@ const services = siteConfig.services
 .service-card {
   background: white;
   padding: 2rem;
-  border-radius: 1.25rem;
+  border-radius: var(--radius-lg);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
@@ -124,14 +124,14 @@ const services = siteConfig.services
   content: '✓';
   position: absolute;
   left: 0;
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   font-weight: bold;
 }
 
 .info-section {
   background-color: var(--color-bg-secondary);
   padding: 3rem;
-  border-radius: 1.25rem;
+  border-radius: var(--radius-lg);
   margin-top: 3rem;
 }
 
@@ -151,11 +151,11 @@ const services = siteConfig.services
 .info-card {
   background: white;
   padding: 1.5rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .info-card h4 {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   margin-bottom: 1rem;
   font-size: 1.3rem;
 }

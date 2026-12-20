@@ -69,7 +69,7 @@ const currentYear = computed(() => new Date().getFullYear())
   color: #fff;
   padding: 3rem 0 1rem;
   margin: 4rem 1rem 1rem;
-  border-radius: 2rem;
+  border-radius: var(--radius-2xl);
 }
 
 .footer-content {
@@ -81,11 +81,11 @@ const currentYear = computed(() => new Date().getFullYear())
 
 .footer-section h3 {
   margin-top: 0;
-  color: var(--color-primary);
+  color: var(--color-primary-light);
 }
 
 .footer-section h4 {
-  color: var(--color-primary);
+  color: var(--color-primary-light);
   margin-top: 0;
   margin-bottom: 1rem;
 }
@@ -101,7 +101,7 @@ const currentYear = computed(() => new Date().getFullYear())
 }
 
 .footer-section a:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-light);
 }
 
 .social-links {
@@ -110,20 +110,21 @@ const currentYear = computed(() => new Date().getFullYear())
 }
 
 .social-icon {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
+  border-radius: var(--radius-md);
   color: #fff;
   transition: background-color 0.3s, transform 0.3s;
 }
 
 .social-icon:hover {
-  background-color: var(--color-primary);
-  transform: scale(1.1);
+  background-color: var(--color-primary-dark);
+  color: #fff;
+  transform: translateY(-3px);
 }
 
 .social-icon svg {
@@ -143,7 +144,7 @@ const currentYear = computed(() => new Date().getFullYear())
 }
 
 .footer-links a:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-light);
   text-decoration: underline;
 }
 
@@ -155,7 +156,7 @@ const currentYear = computed(() => new Date().getFullYear())
 }
 
 .footer-links a:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-light);
   text-decoration: underline;
 }
 

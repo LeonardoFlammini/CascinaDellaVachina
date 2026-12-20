@@ -30,6 +30,7 @@
         <button type="button" class="arrow prev" aria-label="Foto precedente" @click="go(current - 1)">&lsaquo;</button>
         <button type="button" class="arrow next" aria-label="Foto successiva" @click="go(current + 1)">&rsaquo;</button>
       </template>
+      <slot />
     </div>
 
     <p class="visually-hidden" aria-live="polite">Foto {{ current + 1 }} di {{ images.length }}</p>
@@ -107,7 +108,7 @@ const onScroll = () => {
 <style scoped>
 .stage {
   position: relative;
-  border-radius: 2rem;
+  border-radius: var(--radius-2xl);
   overflow: hidden;
   background: var(--color-bg-dark);
 }
@@ -173,7 +174,7 @@ const onScroll = () => {
   height: 72px;
   padding: 0;
   border: 3px solid transparent;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-md);
   overflow: hidden;
   background: var(--color-bg-tertiary);
   opacity: 0.6;

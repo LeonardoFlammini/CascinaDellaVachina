@@ -83,7 +83,7 @@ const acceptCookies = () => {
 }
 
 .privacy-link {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   text-decoration: underline;
   font-weight: 600;
   margin-left: 0.5rem;
@@ -98,11 +98,11 @@ const acceptCookies = () => {
 }
 
 .btn-accept {
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-dark);
   color: white;
   border: none;
   padding: 0.8rem 2rem;
-  border-radius: 5px;
+  border-radius: var(--radius-md);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -111,7 +111,7 @@ const acceptCookies = () => {
 }
 
 .btn-accept:hover {
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-primary-darker);
   transform: translateY(-2px);
 }
 

@@ -117,11 +117,13 @@ const rooms = allRooms.map((room) => ({ ...room, image: getRoomImage(room.cover)
 
 .room-card {
   background: white;
-  border-radius: 1.25rem;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   display: grid;
   grid-template-columns: 400px 1fr;
+  padding: 8px;
+  gap: 8px;
   transition: transform 0.3s, box-shadow 0.3s;
   cursor: pointer;
 }
@@ -134,6 +136,8 @@ const rooms = allRooms.map((room) => ({ ...room, image: getRoomImage(room.cover)
 .room-image {
   width: 100%;
   height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--radius-lg) - 8px);
 }
 
 .room-image img {
@@ -188,7 +192,7 @@ const rooms = allRooms.map((room) => ({ ...room, image: getRoomImage(room.cover)
 .amenity {
   background-color: var(--color-bg-tertiary);
   padding: 0.4rem 0.8rem;
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
   font-size: 0.9rem;
   color: var(--color-text-secondary);
 }
@@ -210,17 +214,17 @@ const rooms = allRooms.map((room) => ({ ...room, image: getRoomImage(room.cover)
 
 .btn-book {
   padding: 0.8rem 2rem;
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-dark);
   color: white;
   text-decoration: none;
-  border-radius: 5px;
+  border-radius: var(--radius-md);
   font-weight: 600;
   transition: background-color 0.3s;
   display: inline-block;
 }
 
 .room-card-link:hover .btn-book {
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-primary-darker);
 }
 
 @media (max-width: 968px) {
