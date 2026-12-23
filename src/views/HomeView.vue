@@ -376,4 +376,79 @@ import { getWhatsAppLink } from '@/config/siteConfig'
     justify-content: center;
   }
 }
+
+/* Telefono: riquadri affiancati a coppie, meno incolonnati */
+@media (max-width: 600px) {
+  .home-hero {
+    grid-template-rows: 400px 130px;
+    gap: 0.5rem;
+  }
+
+  .hero-actions {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  .cta-button {
+    flex: 1;
+    padding: 0.875rem 0.5rem;
+    text-align: center;
+    font-size: var(--font-size-sm);
+  }
+
+  .intro {
+    padding: 2rem 20px;
+    font-size: 1.25rem;
+  }
+
+  .mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: minmax(150px, auto);
+    gap: 0.5rem;
+    padding: 0 1rem;
+  }
+
+  .card,
+  .card.dark,
+  .card.breakfast ~ .card.photo {
+    grid-column: span 1;
+    padding: 1.1rem;
+    border-radius: var(--radius-xl);
+  }
+
+  .card.breakfast,
+  .card.link {
+    grid-column: 1 / -1;
+  }
+
+  .card h3 {
+    font-size: var(--font-size-lg);
+  }
+
+  .card p {
+    font-size: var(--font-size-sm);
+    line-height: 1.5;
+  }
+
+  .card.photo {
+    min-height: 170px;
+  }
+
+  .card.breakfast {
+    min-height: 230px;
+  }
+
+  .card.link {
+    min-height: 0;
+  }
+
+  .invite {
+    margin-top: 0.5rem;
+    padding: 1.5rem 1rem;
+  }
+
+  .invite .hero-actions {
+    width: 100%;
+  }
+}
 </style>
