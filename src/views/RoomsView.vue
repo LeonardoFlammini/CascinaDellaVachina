@@ -2,46 +2,30 @@
   <div class="rooms">
     <PageHeader title="Le Nostre Camere" image="/images/rooms/francesco/camera-francesco-letto.jpeg" />
 
-    <div class="container">
-      <div class="rooms-grid">
-        <router-link 
-          v-for="room in rooms" 
-          :key="room.slug" 
-          :id="room.slug"
-          :to="`/camere/${room.slug}`"
-          class="room-card-link"
-        >
-          <div class="room-card">
-            <div class="room-image">
-              <LazyImg :src="room.image" :alt="room.name" fill />
-            </div>
-            <div class="room-content">
-              <h3>{{ room.name }}</h3>
-              <p class="room-description">{{ room.summary }}</p>
-              <div class="room-features">
-                <span class="feature">
-                  <span class="icon">👥</span> {{ room.capacity }} persone
-                </span>
-                <span class="feature">
-                  <span class="icon">🛏️</span> {{ room.beds }}
-                </span>
-                <span class="feature">
-                  <span class="icon">🚿</span> {{ room.bathroom }}
-                </span>
-              </div>
-              <div class="room-amenities">
-                <span v-for="amenity in room.cardAmenities" :key="amenity" class="amenity">
-                  {{ amenity }}
-                </span>
-              </div>
-              <div class="room-footer">
-                <span class="price">Da {{ room.price }}€/notte</span>
-                <span class="btn-book">Dettagli</span>
-              </div>
-            </div>
+    <div class="rooms-grid">
+      <router-link 
+        v-for="room in rooms" 
+        :key="room.slug" 
+        :id="room.slug"
+        :to="`/camere/${room.slug}`"
+        class="room-card-link"
+      >
+        <article class="room-card">
+          <div class="room-image">
+            <LazyImg :src="room.image" :alt="room.name" fill />
+            <span class="price">Da <strong>{{ room.price }}€</strong>/notte</span>
           </div>
-        </router-link>
-      </div>
+          <div class="room-content">
+            <h2>{{ room.name }}</h2>
+            <p class="room-facts">{{ room.capacity }} persone · {{ room.beds }} · {{ room.bathroom }}</p>
+            <p class="room-description">{{ room.summary }}</p>
+            <ul class="room-amenities">
+              <li v-for="amenity in room.cardAmenities" :key="amenity">{{ amenity }}</li>
+            </ul>
+            <span class="more">Scopri la camera <span aria-hidden="true">→</span></span>
+          </div>
+        </article>
+      </router-link>
     </div>
   </div>
 </template>
@@ -74,158 +58,149 @@ const rooms = allRooms.map((room) => ({ ...room, image: getRoomImage(room.cover)
 </script>
 
 <style scoped>
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 4rem 20px;
-}
-
 .rooms-grid {
   display: grid;
-  gap: 3rem;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.75rem;
+  width: calc(100% - 2rem);
+  max-width: 1200px;
+  margin: 0.75rem auto 0;
+  text-align: left;
 }
 
+/* prima fila due camere grandi, poi tre */
 .room-card-link {
+  grid-column: span 2;
   scroll-margin-top: 150px; /* barra palette + header fisso */
-  text-decoration: none;
   color: inherit;
-  display: block;
+  border-radius: var(--radius-2xl);
+}
+
+.room-card-link:nth-child(-n + 2) {
+  grid-column: span 3;
 }
 
 .room-card {
-  background: white;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  display: grid;
-  grid-template-columns: 400px 1fr;
-  padding: 8px;
-  gap: 8px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.5rem;
+  border-radius: var(--radius-2xl);
+  background: var(--color-bg-secondary);
   transition: transform 0.3s, box-shadow 0.3s;
-  cursor: pointer;
 }
 
 .room-card-link:hover .room-card {
   transform: translateY(-5px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-xl);
 }
 
 .room-image {
-  width: 100%;
-  height: 100%;
+  position: relative;
+  height: 260px;
   overflow: hidden;
-  border-radius: calc(var(--radius-lg) - 8px);
+  border-radius: calc(var(--radius-2xl) - 0.5rem);
 }
 
-.room-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.room-card-link:nth-child(-n + 2) .room-image {
+  height: 340px;
+}
+
+.price {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.price strong {
+  font-size: var(--font-size-xl);
+  color: var(--color-primary-dark);
 }
 
 .room-content {
-  padding: 2rem;
+  flex: 1;
   display: flex;
   flex-direction: column;
+  padding: 1.25rem 1rem 0.75rem;
 }
 
-.room-content h3 {
+.room-content h2 {
+  margin-bottom: 0.25rem;
+  font-size: var(--font-size-2xl);
+}
+
+.room-content p {
+  margin-bottom: 0.75rem;
+}
+
+.room-facts {
   color: var(--color-text-primary);
-  margin-bottom: 1rem;
-  font-size: 1.8rem;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
 }
 
 .room-description {
   color: var(--color-text-tertiary);
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-}
-
-.room-features {
-  display: flex;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
-  flex-wrap: wrap;
-}
-
-.feature {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--color-text-secondary);
-}
-
-.icon {
-  font-size: 1.2rem;
 }
 
 .room-amenities {
   display: flex;
-  gap: 0.8rem;
   flex-wrap: wrap;
-  margin-bottom: 1.5rem;
+  gap: 0.4rem;
+  list-style: none;
+  margin-bottom: 1.25rem;
 }
 
-.amenity {
-  background-color: var(--color-bg-tertiary);
-  padding: 0.4rem 0.8rem;
+.room-amenities li {
+  padding: 0.3rem 0.7rem;
   border-radius: var(--radius-sm);
-  font-size: 0.9rem;
-  color: var(--color-text-secondary);
+  background: var(--color-bg-primary);
+  font-size: var(--font-size-sm);
 }
 
-.room-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.more {
   margin-top: auto;
-  padding-top: 1.5rem;
-  border-top: 1px solid #eee;
-}
-
-.price {
-  font-size: 1.5rem;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
 }
 
-.btn-book {
-  padding: 0.8rem 2rem;
-  background-color: var(--color-primary-dark);
-  color: white;
-  text-decoration: none;
-  border-radius: var(--radius-md);
-  font-weight: 600;
-  transition: background-color 0.3s;
-  display: inline-block;
-}
-
-.room-card-link:hover .btn-book {
-  background-color: var(--color-primary-darker);
-}
-
-@media (max-width: 968px) {
-  .room-card {
-    grid-template-columns: 1fr;
+@media (max-width: 1024px) {
+  .room-card-link,
+  .room-card-link:nth-child(-n + 2) {
+    grid-column: span 3;
   }
-  
-  .room-image {
-    height: 300px;
+
+  /* con un numero dispari, l'ultima riempie la riga */
+  .room-card-link:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .room-image,
+  .room-card-link:nth-child(-n + 2) .room-image {
+    height: 260px;
   }
 }
 
-@media (max-width: 768px) {
-  
-  
-  .room-footer {
-    flex-direction: column;
-    gap: 1rem;
-    align-items: stretch;
+@media (max-width: 600px) {
+  .room-card-link,
+  .room-card-link:nth-child(-n + 2) {
+    grid-column: 1 / -1;
   }
-  
-  .btn-book {
-    text-align: center;
+
+  .room-image,
+  .room-card-link:nth-child(-n + 2) .room-image {
+    height: 220px;
+  }
+
+  /* sul telefono bastano i dati essenziali, il resto è nella pagina camera */
+  .room-description,
+  .room-amenities {
+    display: none;
   }
 }
 </style>
