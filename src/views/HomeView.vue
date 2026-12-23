@@ -22,70 +22,63 @@
       </router-link>
     </section>
 
-    <!-- About Section -->
-    <section class="section about">
-      <div class="container">
-        <h2>La Nostra Storia</h2>
-        <p>
-          La Cascina della Vachina è un bed & breakfast immerso nella natura,
-          dove tradizione e comfort si incontrano per offrirvi un'esperienza unica.
-          Situato in una posizione strategica, è il punto di partenza ideale per
-          esplorare le bellezze del territorio.
-        </p>
-      </div>
-    </section>
+    <p class="intro">
+      Un bed &amp; breakfast immerso nella natura, dove <em>tradizione e comfort</em> si incontrano.
+      <span>E un punto di partenza comodo per scoprire il territorio.</span>
+    </p>
 
-    <!-- Highlights Section -->
-    <section class="section highlights">
-      <div class="container">
-        <h2>Perché Sceglierci</h2>
-        <div class="highlights-grid">
-          <div class="highlight-card">
-            <div class="highlight-icon">🏡</div>
-            <h3>Ambiente Familiare</h3>
-            <p>Un'accoglienza calorosa in un ambiente genuino e rilassante</p>
-          </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">🥐</div>
-            <h3>Colazione Genuina</h3>
-            <p>Prodotti freschi e locali per iniziare la giornata con gusto</p>
-          </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">📍</div>
-            <h3>Posizione Ideale</h3>
-            <p>Facilmente raggiungibile e vicino alle principali attrazioni</p>
-          </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">🌳</div>
-            <h3>Immersi nella Natura</h3>
-            <p>Tranquillità e paesaggi mozzafiato a pochi passi</p>
-          </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">🤫</div>
-            <h3>Ambiente Tranquillo e Riservato</h3>
-            <p>Perfetto per concedersi momenti di pace lontano dal caos</p>
-          </div>
-          <div class="highlight-card">
-            <div class="highlight-icon">♿</div>
-            <h3>Camere Accessibili</h3>
-            <p>Spazi pensati per garantire comfort e facilità di accesso alle persone con disabilità</p>
-          </div>
+    <section class="mosaic" aria-labelledby="mosaic-title">
+      <h2 id="mosaic-title" class="sr-only">La vita in cascina</h2>
+
+      <article class="card photo breakfast">
+        <img src="/images/location/sala-colazioni-vista-frontale.jpeg" alt="La sala colazioni" loading="lazy">
+        <div>
+          <h3>La mattina comincia a tavola</h3>
+          <p>Prodotti freschi e locali, per partire con gusto.</p>
         </div>
-      </div>
+      </article>
+
+      <article class="card dark">
+        <h3>Qui il caos resta fuori</h3>
+        <p>Un ambiente tranquillo e riservato, per concedersi momenti di pace.</p>
+      </article>
+
+      <article class="card photo">
+        <img src="/images/gallery/prati-san-giacomo.jpeg" alt="I prati di San Giacomo" loading="lazy">
+        <div>
+          <h3>Natura a pochi passi</h3>
+        </div>
+      </article>
+
+      <article class="card soft">
+        <h3>Come a casa</h3>
+        <p>Un'accoglienza calorosa, in un ambiente familiare e genuino.</p>
+      </article>
+
+      <article class="card accent">
+        <h3>Comodi, tutti</h3>
+        <p>Camere accessibili, pensate anche per le persone con disabilità.</p>
+      </article>
+
+      <router-link to="/dove-siamo" class="card soft link">
+        <h3>Vicini a ciò che conta</h3>
+        <p>Facile da raggiungere, a breve distanza dalle principali attrazioni.</p>
+        <span class="more">Come arrivare <span aria-hidden="true">→</span></span>
+      </router-link>
     </section>
 
-    <!-- CTA Section -->
-    <section class="section cta-section">
-      <div class="container">
-        <h2>Pronto per la Tua Vacanza?</h2>
-        <p>Contattaci per prenotare il tuo soggiorno</p>
-        <router-link to="/contatti" class="cta-button">Contattaci</router-link>
+    <section class="invite">
+      <h2>Ci vediamo in cascina?</h2>
+      <div class="hero-actions">
+        <router-link to="/contatti" class="cta-button">Prenota il soggiorno</router-link>
+        <a :href="getWhatsAppLink('Ciao, vorrei prenotare una camera presso la vostra struttura')" target="_blank" rel="noopener" class="cta-button light">Scrivici su WhatsApp</a>
       </div>
     </section>
   </div>
 </template>
 
 <script setup>
+import { getWhatsAppLink } from '@/config/siteConfig'
 </script>
 
 <style scoped>
@@ -196,83 +189,139 @@
   background-color: white;
 }
 
-.section {
-  padding: 4rem 0;
+.intro {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 5rem 20px;
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--color-text-primary);
 }
 
-.container {
+.intro em {
+  font-style: normal;
+  color: var(--color-primary-dark);
+}
+
+.intro span {
+  color: var(--color-text-tertiary);
+}
+
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: minmax(230px, auto);
+  gap: 0.75rem;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 1rem;
 }
 
-.section h2 {
-  text-align: center;
-  font-size: 2.5rem;
-  margin-bottom: 2rem;
-  color: var(--color-text-primary);
-}
-
-.about {
-  background-color: var(--color-bg-secondary);
-  margin: 2rem 1rem 0;
-  border-radius: var(--radius-2xl);
-}
-
-.about p {
-  font-size: 1.2rem;
-  line-height: 1.8;
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto;
-  color: var(--color-text-secondary);
-}
-
-.highlights-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-  margin-top: 3rem;
-}
-
-.highlight-card {
-  background: white;
+.card {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   padding: 2rem;
-  border-radius: var(--radius-lg);
-  text-align: center;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.highlight-icon {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-}
-
-.highlight-card h3 {
-  color: var(--color-text-primary);
-  margin-bottom: 1rem;
-}
-
-.highlight-card p {
-  color: var(--color-text-tertiary);
-  line-height: 1.6;
-}
-
-.cta-section {
-  margin: 0 1rem;
+  text-align: left;
   border-radius: var(--radius-2xl);
-  background-color: var(--color-bg-dark);
-  color: white;
-  text-align: center;
 }
 
-.cta-section h2 {
+.card h3 {
+  margin-bottom: 0.5rem;
+  color: inherit;
+}
+
+.card p {
+  margin: 0;
+}
+
+.card.breakfast {
+  grid-column: span 7;
+  grid-row: span 2;
+}
+
+.card.dark,
+.card.breakfast ~ .card.photo {
+  grid-column: span 5;
+}
+
+.card.photo {
+  position: relative;
+  overflow: hidden;
+  color: white;
+  background: var(--color-bg-dark);
+}
+
+.card.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card.photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 35%, rgba(0, 0, 0, 0.75));
+}
+
+.card.photo div {
+  position: relative;
+  z-index: 1;
+}
+
+.card.dark {
+  background: var(--color-bg-dark);
   color: white;
 }
 
-.cta-section p {
-  font-size: 1.2rem;
-  margin-bottom: 2rem;
+.card.soft {
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+.card.accent {
+  background: var(--color-accent);
+  color: var(--color-bg-dark);
+}
+
+.card.link {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card.link:hover {
+  color: var(--color-text-primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.more {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 1168px;
+  margin: 0.75rem auto 0;
+  width: calc(100% - 2rem);
+  padding: 2.5rem 2rem;
+  border-radius: var(--radius-2xl);
+  background: var(--color-bg-tertiary);
+}
+
+.invite h2 {
+  margin: 0;
 }
 
 @media (max-width: 768px) {
@@ -297,8 +346,34 @@
     font-size: var(--font-size-base);
   }
 
-  .section h2 {
-    font-size: 2rem;
+  .intro {
+    padding: 3rem 20px;
+  }
+
+  .card,
+  .card.breakfast,
+  .card.dark,
+  .card.breakfast ~ .card.photo {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    padding: 1.5rem;
+  }
+
+  .mosaic {
+    grid-auto-rows: minmax(170px, auto);
+  }
+
+  .card.photo {
+    min-height: 260px;
+  }
+
+  .invite {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .invite .hero-actions {
+    justify-content: center;
   }
 }
 </style>
