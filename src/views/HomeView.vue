@@ -1,12 +1,25 @@
 ﻿<template>
   <div class="home">
     <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-content">
-        <h1>Benvenuti alla Cascina della Vachina</h1>
-        <p>Un'oasi di tranquillità nel cuore della campagna</p>
-        <router-link to="/contatti" class="cta-button">Prenota Ora</router-link>
+    <section class="home-hero">
+      <div class="tile main">
+        <img src="/images/hero/cancello-aperto.jpeg" alt="Il cancello aperto della Cascina della Vachina" fetchpriority="high">
+        <div class="hero-content">
+          <h1>Benvenuti alla Cascina della Vachina</h1>
+          <div class="hero-actions">
+            <router-link to="/contatti" class="cta-button">Prenota Ora</router-link>
+            <router-link to="/camere" class="cta-button light">Scopri le camere</router-link>
+          </div>
+        </div>
       </div>
+      <router-link to="/galleria" class="tile link">
+        <img src="/images/gallery/lago-lungo-pontile.jpeg" alt="">
+        <span>Galleria <span aria-hidden="true">→</span></span>
+      </router-link>
+      <router-link to="/dove-siamo" class="tile link">
+        <img src="/images/gallery/poggio-bustone-vicolo.jpeg" alt="">
+        <span>Dove siamo <span aria-hidden="true">→</span></span>
+      </router-link>
     </section>
 
     <!-- About Section -->
@@ -76,29 +89,87 @@
 </script>
 
 <style scoped>
-.hero {
-  height: 500px;
-  background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)),
-    url('/images/hero/cancello-aperto.jpeg') center/cover;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  text-align: center;
+/* Hero a riquadri: foto principale più due scorciatoie */
+.home-hero {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.75rem;
+  height: clamp(460px, 72vh, 640px);
+  margin: 0.75rem 1rem 0;
+}
+
+.tile {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  background: var(--color-bg-dark);
+}
+
+.tile.main {
+  grid-row: span 2;
+}
+
+.tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 40%, rgba(0, 0, 0, 0.75));
+  pointer-events: none;
+}
+
+.hero-content {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2.5rem;
+  text-align: left;
 }
 
 .hero-content h1 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  color: white;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+  max-width: 16ch;
+  margin-bottom: 1.5rem;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
   font-weight: 700;
+  color: white;
 }
 
-.hero-content p {
-  font-size: 1.5rem;
-  margin-bottom: 2rem;
-  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.tile.link {
+  display: block;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tile.link:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.tile.link > span {
+  position: absolute;
+  z-index: 1;
+  left: 1.5rem;
+  bottom: 1.25rem;
+  color: white;
+  font-size: var(--font-size-xl);
+  font-weight: 600;
 }
 
 .cta-button {
@@ -114,6 +185,15 @@
 
 .cta-button:hover {
   background-color: var(--color-primary-darker);
+}
+
+.cta-button.light {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--color-bg-dark);
+}
+
+.cta-button.light:hover {
+  background-color: white;
 }
 
 .section {
@@ -196,14 +276,27 @@
 }
 
 @media (max-width: 768px) {
-  .hero-content h1 {
-    font-size: 2rem;
+  .home-hero {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 420px 150px;
+    height: auto;
   }
-  
-  .hero-content p {
-    font-size: 1.2rem;
+
+  .tile.main {
+    grid-column: span 2;
+    grid-row: auto;
   }
-  
+
+  .hero-content {
+    padding: 1.25rem;
+  }
+
+  .tile.link > span {
+    left: 1rem;
+    bottom: 0.75rem;
+    font-size: var(--font-size-base);
+  }
+
   .section h2 {
     font-size: 2rem;
   }
