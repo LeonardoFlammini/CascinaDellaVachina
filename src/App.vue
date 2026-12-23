@@ -3,12 +3,16 @@ import Header from './components/layout/Header.vue'
 import Footer from './components/layout/Footer.vue'
 import CookieBanner from './components/CookieBanner.vue'
 import ColorSwitcher from './components/devcomponents/ColorSwitcher.vue'
+
+const isDev = import.meta.env.DEV
 </script>
 
 <template>
   <div id="app">
-    <ColorSwitcher />
-    <div class="dev-offset"></div>
+    <template v-if="isDev">
+      <ColorSwitcher />
+      <div class="dev-offset"></div>
+    </template>
     <Header />
     <main>
       <router-view />

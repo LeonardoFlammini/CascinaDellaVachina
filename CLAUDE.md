@@ -43,10 +43,10 @@ Routes set `meta.title`, which a router guard copies to `document.title`. Unknow
 
 **Styling.** `src/style.css` imports the design tokens in `src/styles/` (`colors4.css` "Blu & Ferro" as the active palette, `typography.css`, `interactions.css`); components use scoped styles with those CSS variables. Hover "float" effects (`translateY`) are only for clickable elements.
 
-`colors.css` (green) and `colors2.css`–`colors3.css` are alternative palettes. `components/devcomponents/ColorSwitcher.vue`, mounted in `App.vue` with a `.dev-offset` spacer, swaps them at runtime. It is a preview tool with no dev-only guard, so it also appears in production builds. A color token added to the active palette needs to be added to the other three too.
+`colors.css` (green) and `colors2.css`–`colors3.css` are alternative palettes. `components/devcomponents/ColorSwitcher.vue`, mounted in `App.vue` with a `.dev-offset` spacer, swaps them at runtime. It is a preview tool shown only in dev (`import.meta.env.DEV`), though its code stays in the production bundle. A color token added to the active palette needs to be added to the other three too.
 
 **Consent.** `CookieBanner.vue` stores consent in `localStorage`; `LocationView.vue` loads the Google Maps iframe only after separate consent. Changes to third-party services or data collection should be reflected in `PrivacyPolicyView.vue`.
 
 ## Documentation caveats
 
-`FORM_CONTATTI_INFO.md` (describes a `mailto:` form), the TODO section of `src/config/README.md` and `public/images/rooms/GALLERY-GUIDE.md` (numbered filenames) lag behind the code. Open work is listed in `TODO.local.md`, a git-ignored file that exists only on the developer's machine.
+`public/images/rooms/GALLERY-GUIDE.md` and the `src/styles/README.md` design-system doc may lag behind the code (the latter still describes the old green palette). Open work is listed in `TODO.local.md`, a git-ignored file that exists only on the developer's machine.

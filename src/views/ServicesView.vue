@@ -29,7 +29,6 @@
           <div class="info-card">
             <h4>Cancellazione</h4>
             <p>{{ siteConfig.policies.cancellation }}</p>
-            <p class="note">{{ siteConfig.policies.cancellationNote }}</p>
           </div>
           <div class="info-card">
             <h4>Animali</h4>

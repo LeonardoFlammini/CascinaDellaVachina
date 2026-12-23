@@ -8,6 +8,7 @@ import LocationView from '../views/LocationView.vue'
 import GalleryView from '../views/GalleryView.vue'
 import ContactsView from '../views/ContactsView.vue'
 import PrivacyPolicyView from '../views/PrivacyPolicyView.vue'
+import NotFoundView from '../views/NotFoundView.vue'
 
 const routes = [
   {
@@ -61,7 +62,9 @@ const routes = [
   },
   {
     path: '/:pathMatch(.*)*',
-    redirect: '/'
+    name: 'not-found',
+    component: NotFoundView,
+    meta: { title: 'Pagina non trovata - Cascina della Vachina' }
   }
 ]
 
