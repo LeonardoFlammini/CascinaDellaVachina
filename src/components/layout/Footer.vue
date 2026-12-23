@@ -291,4 +291,11 @@ const currentYear = computed(() => new Date().getFullYear())
   font-size: 0.85rem;
   margin-bottom: 0.75rem !important;
 }
+
+/* spazio per il pulsante WhatsApp fisso, che coprirebbe l'ultima riga */
+@media (max-width: 768px) {
+  .footer-bottom {
+    padding-bottom: 3.5rem;
+  }
+}
 </style>

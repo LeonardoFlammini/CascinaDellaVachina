@@ -2,6 +2,7 @@
 import Header from './components/layout/Header.vue'
 import Footer from './components/layout/Footer.vue'
 import CookieBanner from './components/CookieBanner.vue'
+import WhatsAppButton from './components/WhatsAppButton.vue'
 import ColorSwitcher from './components/devcomponents/ColorSwitcher.vue'
 
 const isDev = import.meta.env.DEV
@@ -18,6 +19,7 @@ const isDev = import.meta.env.DEV
       <router-view />
     </main>
     <Footer />
+    <WhatsAppButton />
     <CookieBanner />
   </div>
 </template>
