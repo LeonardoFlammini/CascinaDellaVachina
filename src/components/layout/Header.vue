@@ -19,7 +19,7 @@
           <router-link to="/servizi" class="nav-link" @click="closeMenu">Servizi</router-link>
           <router-link to="/dove-siamo" class="nav-link" @click="closeMenu">Dove Siamo</router-link>
           <router-link to="/galleria" class="nav-link" @click="closeMenu">Galleria</router-link>
-          <router-link to="/contatti" class="nav-link" @click="closeMenu">Prenota</router-link>
+          <router-link to="/contatti" class="nav-cta" @click="closeMenu">Prenota</router-link>
         </nav>
       </div>
     </div>
@@ -100,6 +100,24 @@ const closeMenu = () => {
   background-color: var(--color-bg-secondary);
 }
 
+/* Prenota: bottone staccato dalle altre voci */
+.nav-cta {
+  margin-left: 1rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-dark);
+  color: white;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.3s;
+}
+
+.nav-cta:hover,
+.nav-cta.router-link-active {
+  background: var(--color-primary-darker);
+  color: white;
+}
+
 /* Hamburger Menu Button */
 .hamburger {
   display: none;
@@ -155,6 +173,13 @@ const closeMenu = () => {
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.3s ease-in-out;
+  }
+
+  .nav-cta {
+    align-self: center;
+    width: calc(100% - 2rem);
+    margin: 0.5rem 0 1rem;
+    padding: 0.875rem;
   }
 
   .nav.open {

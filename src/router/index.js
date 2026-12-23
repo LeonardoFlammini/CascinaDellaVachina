@@ -52,7 +52,7 @@ const routes = [
     path: '/contatti',
     name: 'contacts',
     component: ContactsView,
-    meta: { title: 'Contatti - Cascina della Vachina' }
+    meta: { title: 'Prenota - Cascina della Vachina' }
   },
   {
     path: '/privacy-policy',

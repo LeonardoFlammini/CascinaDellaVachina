@@ -232,7 +232,7 @@
         </section>
 
         <div class="back-link">
-          <router-link to="/contatti" class="btn-primary">← Torna ai Contatti</router-link>
+          <router-link to="/contatti" class="btn-primary">← Torna a Prenota</router-link>
         </div>
       </div>
     </div>
