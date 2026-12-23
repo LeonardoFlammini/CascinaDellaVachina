@@ -298,8 +298,7 @@ button, input, select, textarea {
   }
 }
 
-/* ========== HEADER PAGINE (foto + titolo) ========== */
-.page-header,
+/* ========== HERO ========== */
 .hero {
   position: relative;
   z-index: 1; /* sopra il contenuto, così l'ombra resta visibile */

@@ -1,9 +1,6 @@
 ﻿<template>
   <div class="rooms">
-    <div class="page-header">
-      <h1>Le Nostre Camere</h1>
-      <p>Comfort e accoglienza per il tuo soggiorno</p>
-    </div>
+    <PageHeader title="Le Nostre Camere" image="/images/rooms/francesco/camera-francesco-letto.jpeg" />
 
     <div class="container">
       <div class="rooms-grid">
@@ -50,6 +47,7 @@
 </template>
 
 <script setup>
+import PageHeader from '@/components/PageHeader.vue'
 import LazyImg from '@/components/LazyImg.vue'
 import { rooms as allRooms } from '@/config/rooms'
 import { onMounted } from 'vue'
@@ -76,26 +74,6 @@ const rooms = allRooms.map((room) => ({ ...room, image: getRoomImage(room.cover)
 </script>
 
 <style scoped>
-.page-header {
-  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-    url('/images/rooms/francesco/camera-francesco-letto.jpeg') center/cover;
-  color: white;
-  text-align: center;
-  padding: 5rem 20px;
-}
-
-.page-header h1 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  color: white;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
-  font-weight: 700;
-}
-
-.page-header p {
-  font-size: 1.3rem;
-  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
-}
 
 .container {
   max-width: 1200px;
@@ -238,13 +216,7 @@ const rooms = allRooms.map((room) => ({ ...room, image: getRoomImage(room.cover)
 }
 
 @media (max-width: 768px) {
-  .page-header h1 {
-    font-size: 2rem;
-  }
   
-  .page-header p {
-    font-size: 1.1rem;
-  }
   
   .room-footer {
     flex-direction: column;

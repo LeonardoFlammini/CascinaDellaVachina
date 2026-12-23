@@ -1,11 +1,6 @@
 ﻿<template>
   <div class="privacy-policy">
-    <div class="page-header">
-      <div class="container">
-        <h1>Privacy Policy</h1>
-        <p>Informativa sul trattamento dei dati personali</p>
-      </div>
-    </div>
+    <PageHeader title="Privacy Policy" image="/images/gallery/vite.jpeg" />
 
     <div class="container">
       <div class="privacy-content">
@@ -245,34 +240,13 @@
 </template>
 
 <script setup>
+import PageHeader from '@/components/PageHeader.vue'
 import { siteConfig, getFullAddress, getCompanyAddress, getPhoneLink, getEmailLink } from '@/config/siteConfig'
 </script>
 
 <style scoped>
 .privacy-policy {
   min-height: 100vh;
-}
-
-.page-header {
-  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-              url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200') center/cover;
-  color: white;
-  padding: 4rem 0;
-  text-align: center;
-}
-
-.page-header h1 {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-  font-weight: 700;
-  color: white;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
-}
-
-.page-header p {
-  font-size: 1.2rem;
-  color: white;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
 }
 
 .privacy-content {
@@ -449,13 +423,6 @@ import { siteConfig, getFullAddress, getCompanyAddress, getPhoneLink, getEmailLi
 }
 
 @media (max-width: 768px) {
-  .page-header {
-    padding: 2rem 0;
-  }
-
-  .page-header h1 {
-    font-size: 1.8rem;
-  }
 
   .privacy-content {
     padding: 2rem 1rem;

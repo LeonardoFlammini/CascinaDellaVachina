@@ -1,9 +1,6 @@
 ﻿<template>
   <div class="contacts">
-    <div class="page-header">
-      <h1>Contattaci</h1>
-      <p>Siamo a tua disposizione per ogni informazione</p>
-    </div>
+    <PageHeader title="Contattaci" image="/images/hero/cancello-aperto.jpeg" />
 
     <div class="container">
       <template v-if="siteConfig.booking.url">
@@ -185,6 +182,7 @@
 </template>
 
 <script setup>
+import PageHeader from '@/components/PageHeader.vue'
 import { ref, reactive } from 'vue'
 import emailjs from '@emailjs/browser'
 import { siteConfig, getPhoneLink, getEmailLink, getWhatsAppLink } from '@/config/siteConfig'
@@ -247,26 +245,6 @@ const handleSubmit = async () => {
 </script>
 
 <style scoped>
-.page-header {
-  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-    url('https://images.unsplash.com/photo-1596524430615-b46475ddff6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
-  color: white;
-  text-align: center;
-  padding: 5rem 20px;
-}
-
-.page-header h1 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  color: white;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
-  font-weight: 700;
-}
-
-.page-header p {
-  font-size: 1.3rem;
-  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
-}
 
 .container {
   max-width: 1400px;
@@ -533,13 +511,7 @@ h2 {
 }
 
 @media (max-width: 768px) {
-  .page-header h1 {
-    font-size: 2rem;
-  }
   
-  .page-header p {
-    font-size: 1.1rem;
-  }
   
   .contact-form {
     padding: 1.5rem;

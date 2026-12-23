@@ -1,9 +1,6 @@
 ﻿<template>
   <div class="location">
-    <div class="page-header">
-      <h1>Dove Siamo</h1>
-      <p>Facilmente raggiungibili, immersi nella natura</p>
-    </div>
+    <PageHeader title="Dove Siamo" image="/images/gallery/vista-poggio-bustone.jpeg" />
 
     <div class="container">
       <!-- Map Section -->
@@ -108,6 +105,7 @@
 </template>
 
 <script setup>
+import PageHeader from '@/components/PageHeader.vue'
 import { ref, onMounted } from 'vue'
 import { siteConfig, getFullAddress } from '@/config/siteConfig'
 
@@ -133,26 +131,6 @@ const distances = siteConfig.distances
 </script>
 
 <style scoped>
-.page-header {
-  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-    url('https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
-  color: white;
-  text-align: center;
-  padding: 5rem 20px;
-}
-
-.page-header h1 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  color: white;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
-  font-weight: 700;
-}
-
-.page-header p {
-  font-size: 1.3rem;
-  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
-}
 
 .container {
   max-width: 1200px;
@@ -366,13 +344,7 @@ h2 {
 }
 
 @media (max-width: 768px) {
-  .page-header h1 {
-    font-size: 2rem;
-  }
   
-  .page-header p {
-    font-size: 1.1rem;
-  }
   
   h2 {
     font-size: 2rem;
