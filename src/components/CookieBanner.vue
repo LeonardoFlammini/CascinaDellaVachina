@@ -1,22 +1,16 @@
-﻿<template>
+<template>
   <Transition name="slide-up">
-    <div v-if="!cookieConsent" class="cookie-banner">
-      <div class="cookie-content">
-        <div class="cookie-text">
-          <h3>🍪 Cookie Policy</h3>
-          <p>
-            Questo sito utilizza <strong>cookie tecnici</strong> necessari per il funzionamento.
-            Per visualizzare Google Maps, verranno richiesti cookie aggiuntivi di terze parti.
-            <router-link to="/privacy-policy" class="privacy-link">Leggi la Privacy Policy</router-link>
-          </p>
-        </div>
-        <div class="cookie-actions">
-          <button @click="acceptCookies" class="btn-accept">
-            Ho capito
-          </button>
-        </div>
+    <section v-if="!cookieConsent" class="cookie-banner" aria-labelledby="cookie-title">
+      <h2 id="cookie-title">Cookie</h2>
+      <p>
+        Usiamo solo <strong>cookie tecnici</strong>.
+        Quelli di Google Maps te li chiediamo a parte, se apri la mappa.
+      </p>
+      <div class="cookie-actions">
+        <button type="button" @click="acceptCookies" class="btn-accept">Ho capito</button>
+        <router-link to="/privacy-policy" class="privacy-link">Privacy Policy</router-link>
       </div>
-    </div>
+    </section>
   </Transition>
 </template>
 
@@ -44,114 +38,73 @@ const acceptCookies = () => {
 </script>
 
 <style scoped>
+/* card flottante in basso a sinistra: lascia libero il pulsante WhatsApp */
 .cookie-banner {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: white;
-  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+  left: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
   z-index: 9999;
+  width: min(360px, calc(100% - 2rem));
   padding: 1.5rem;
-  border-top: 3px solid var(--color-primary);
+  border-radius: var(--radius-2xl);
+  background: var(--color-bg-dark);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  color: white;
+  text-align: left;
 }
 
-.cookie-content {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  gap: 2rem;
-  align-items: center;
-  justify-content: space-between;
+h2 {
+  margin: 0 0 0.25rem;
+  font-size: var(--font-size-xl);
+  color: white;
 }
 
-.cookie-text {
-  flex: 1;
-}
-
-.cookie-text h3 {
-  margin: 0 0 0.5rem 0;
-  font-size: 1.2rem;
-  color: var(--color-text-primary);
-}
-
-.cookie-text p {
-  margin: 0;
-  color: var(--color-text-secondary);
+p {
+  margin: 0 0 1.25rem;
+  font-size: var(--font-size-sm);
   line-height: 1.6;
-  font-size: 0.95rem;
-}
-
-.privacy-link {
-  color: var(--color-primary-dark);
-  text-decoration: underline;
-  font-weight: 600;
-  margin-left: 0.5rem;
-}
-
-.privacy-link:hover {
-  color: var(--color-primary-dark);
 }
 
 .cookie-actions {
-  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .btn-accept {
-  background-color: var(--color-primary-dark);
-  color: white;
+  min-height: 44px;
+  padding: 0 1.75rem;
   border: none;
-  padding: 0.8rem 2rem;
   border-radius: var(--radius-md);
-  font-size: 1rem;
+  background: var(--color-primary-dark);
+  color: white;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s, transform 0.3s;
-  white-space: nowrap;
 }
 
 .btn-accept:hover {
-  background-color: var(--color-primary-darker);
-  transform: translateY(-2px);
+  background: var(--color-primary-darker);
 }
 
-/* Animazione slide-up */
+.privacy-link {
+  color: white;
+  font-size: var(--font-size-sm);
+  text-decoration: underline;
+}
+
+.privacy-link:hover {
+  color: white;
+}
+
 .slide-up-enter-active,
 .slide-up-leave-active {
   transition: transform 0.4s ease, opacity 0.4s ease;
 }
 
-.slide-up-enter-from {
-  transform: translateY(100%);
-  opacity: 0;
-}
-
+.slide-up-enter-from,
 .slide-up-leave-to {
-  transform: translateY(100%);
+  transform: translateY(calc(100% + 1rem));
   opacity: 0;
-}
-
-@media (max-width: 768px) {
-  .cookie-banner {
-    padding: 1rem;
-  }
-
-  .cookie-content {
-    flex-direction: column;
-    gap: 1rem;
-    text-align: center;
-  }
-
-  .cookie-text h3 {
-    font-size: 1rem;
-  }
-
-  .cookie-text p {
-    font-size: 0.9rem;
-  }
-
-  .btn-accept {
-    width: 100%;
-  }
 }
 </style>
