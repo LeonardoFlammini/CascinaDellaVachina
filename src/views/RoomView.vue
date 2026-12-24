@@ -62,6 +62,8 @@
         </aside>
       </div>
 
+      <ReviewsStrip class="room-reviews" />
+
       <div class="back-section">
         <router-link :to="{ path: '/camere', hash: `#${room.slug}` }" class="btn-back">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
@@ -76,6 +78,7 @@
 import { computed } from 'vue'
 import ImageCarousel from '@/components/ImageCarousel.vue'
 import LineIcon from '@/components/LineIcon.vue'
+import ReviewsStrip from '@/components/ReviewsStrip.vue'
 import siteConfig, { getWhatsAppLink } from '@/config/siteConfig'
 import { rooms } from '@/config/rooms'
 import { images } from '@/utils/images'
@@ -326,6 +329,10 @@ dd {
   border-radius: var(--radius-sm);
   background: var(--color-bg-primary);
   color: var(--color-primary-dark);
+}
+
+.room-reviews {
+  margin-top: 0.75rem;
 }
 
 .back-section {

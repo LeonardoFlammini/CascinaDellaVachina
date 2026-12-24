@@ -27,14 +27,7 @@
       <span>E un punto di partenza comodo per scoprire il territorio.</span>
     </p>
 
-    <!-- voti delle piattaforme: tutta la striscia porta alle recensioni -->
-    <router-link to="/recensioni" class="reviews-strip">
-      <span v-for="p in scores" :key="p.id" class="vote">
-        <PlatformLogo :id="p.id" />
-        <span><strong>{{ p.score }}</strong>/{{ p.scale }}<small>{{ p.name }}</small></span>
-      </span>
-      <span class="read">Leggi le recensioni <span aria-hidden="true">→</span></span>
-    </router-link>
+    <ReviewsStrip class="home-reviews" />
 
     <section class="mosaic" aria-labelledby="mosaic-title">
       <h2 id="mosaic-title" class="sr-only">La vita in cascina</h2>
@@ -88,10 +81,8 @@
 
 <script setup>
 import { img } from '@/utils/images'
-import { siteConfig, getWhatsAppLink } from '@/config/siteConfig'
-import PlatformLogo from '@/components/PlatformLogo.vue'
-
-const scores = siteConfig.reviews.platforms.filter((p) => p.score)
+import { getWhatsAppLink } from '@/config/siteConfig'
+import ReviewsStrip from '@/components/ReviewsStrip.vue'
 </script>
 
 <style scoped>
@@ -202,90 +193,11 @@ const scores = siteConfig.reviews.platforms.filter((p) => p.score)
   background-color: white;
 }
 
-.reviews-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  /* stessa larghezza del mosaico che segue */
+/* stessa larghezza del mosaico che segue; sta più vicina al paragrafo che alle foto */
+.home-reviews {
   width: calc(100% - 2rem);
   max-width: 1168px;
   margin: 0 auto 4rem;
-  padding: 1rem 1.75rem;
-  border-radius: var(--radius-2xl);
-  background: var(--color-bg-secondary);
-  color: var(--color-text-primary);
-  text-align: left;
-}
-
-.reviews-strip:hover {
-  color: var(--color-text-primary);
-}
-
-.vote {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  line-height: 1.3;
-}
-
-.vote strong {
-  font-size: var(--font-size-2xl);
-}
-
-.vote small {
-  display: block;
-  color: var(--color-text-tertiary);
-}
-
-.read {
-  color: var(--color-primary-dark);
-  font-weight: 600;
-}
-
-@media (hover: hover) {
-  .reviews-strip {
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
-
-  .reviews-strip:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-  }
-}
-
-@media (max-width: 600px) {
-  /* tre colonne uguali: simbolo, voto e nome uno sotto l'altro */
-  .reviews-strip {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem 0;
-    padding: 1.25rem 0.75rem 0.75rem;
-  }
-
-  .vote {
-    flex-direction: column;
-    gap: 0.5rem;
-    text-align: center;
-  }
-
-  .vote + .vote {
-    border-left: 1px solid var(--color-border);
-  }
-
-  .vote small {
-    font-size: var(--font-size-sm);
-  }
-
-  .read {
-    grid-column: 1 / -1;
-    padding: 0.75rem;
-    border-radius: var(--radius-md);
-    background: var(--color-bg-primary);
-    font-size: var(--font-size-sm);
-    text-align: center;
-  }
 }
 
 .intro {
@@ -449,7 +361,7 @@ const scores = siteConfig.reviews.platforms.filter((p) => p.score)
     padding: 3rem 20px 1.75rem;
   }
 
-  .reviews-strip {
+  .home-reviews {
     margin-bottom: 3rem;
   }
 
@@ -499,7 +411,7 @@ const scores = siteConfig.reviews.platforms.filter((p) => p.score)
     font-size: var(--font-size-sm);
   }
 
-  .reviews-strip {
+  .home-reviews {
     margin-bottom: 2rem;
   }
 
