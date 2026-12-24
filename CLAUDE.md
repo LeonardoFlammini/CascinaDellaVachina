@@ -35,9 +35,9 @@ There is no linter, formatter or test suite; `npm run build` is the only automat
 
 Routes set `meta.title`, which a router guard copies to `document.title`. Unknown paths redirect to `/`.
 
-**Images.** Views discover photos with `import.meta.glob('/public/images/...', { query: '?url' })`, so the build emits them as hashed files under `assets/`. CSS hero backgrounds instead use plain `/images/...` URLs, so renaming or moving a photo can break either kind of reference.
+**Images.** Photos are `.webp` in `public/images/` (convert new ones with `node scripts/convert-images.mjs`: max 2000 px, quality 80, deletes the originals). Code refers to them without extension through `img('hero/cancello-aperto')` from `src/utils/images.js` (`PageHeader` takes the same key as its `image` prop); the build emits them as hashed files under `assets/`. Renaming or moving a photo breaks these keys.
 
-- The room page shows every image in their folder, `camera-<slug>-letto.jpeg` first, then by the first number in the filename.
+- The room page shows every image in their folder, `camera-<slug>-letto` first, then by the first number in the filename.
 - `RoomsView.vue` picks covers by filename suffix across all of `rooms/`.
 - `GalleryView.vue` builds categories from the top-level folder name (`rooms` is shown as "Camere"), ordered by `siteConfig.galleryCategories`; it skips `hero/` and drops repeated filenames.
 

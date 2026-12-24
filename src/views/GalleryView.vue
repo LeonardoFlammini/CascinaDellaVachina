@@ -1,6 +1,6 @@
 ﻿<template>
   <div class="gallery">
-    <PageHeader title="Galleria Fotografica" image="/images/gallery/lago-lungo-pontile.jpeg" />
+    <PageHeader title="Galleria Fotografica" image="gallery/lago-lungo-pontile" />
 
     <div class="container">
       <!-- Category Filters -->
@@ -48,11 +48,9 @@ import { ref, computed, watch } from 'vue'
 import { siteConfig } from '@/config/siteConfig'
 import LazyImg from '@/components/LazyImg.vue'
 import Lightbox from '@/components/Lightbox.vue'
+import { images as photoModules } from '@/utils/images'
 
 const selectedCategory = ref('')
-
-// Carica dinamicamente tutte le immagini da public/images e sottocartelle
-const imageModules = import.meta.glob('/public/images/**/*.{jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' })
 
 // Processa le immagini ed evita duplicati
 const loadImages = () => {
@@ -60,9 +58,9 @@ const loadImages = () => {
   const seenFilenames = new Set() // Per tracciare i duplicati
   const foundCategories = new Set() // Categorie trovate dinamicamente
   
-  for (const [path, url] of Object.entries(imageModules)) {
+  for (const [path, url] of Object.entries(photoModules)) {
     // Escludi immagini dalla cartella 'hero'
-    if (path.includes('/hero/')) {
+    if (path.startsWith('hero/')) {
       continue
     }
     
@@ -75,10 +73,10 @@ const loadImages = () => {
     }
     seenFilenames.add(filename)
     
-    // Estrai categoria dal path (es: /public/images/rooms/chiara/1.jpg -> "rooms")
-    const pathParts = path.replace('/public/images/', '').split('/')
+    // Estrai categoria dal path (es: rooms/chiara/camera-chiara-letto -> "rooms")
+    const pathParts = path.split('/')
     let category = 'Generale'
-    let title = filename.replace(/\.\w+$/, '') // Nome file senza estensione
+    let title = filename
     
     if (pathParts.length > 1) {
       // Ha sottocartelle

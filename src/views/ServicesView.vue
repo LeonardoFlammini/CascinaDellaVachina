@@ -1,10 +1,10 @@
 ﻿<template>
   <div class="services">
-    <PageHeader title="I Nostri Servizi" image="/images/location/area-relax.jpeg" />
+    <PageHeader title="I Nostri Servizi" image="location/area-relax" />
 
     <div class="services-grid">
       <article v-for="service in siteConfig.services" :key="service.id" :class="['card', `s${service.id}`]">
-        <img v-if="photos[service.id]" :src="`/images/location/${photos[service.id]}`" alt="" loading="lazy">
+        <img v-if="photos[service.id]" :src="img(`location/${photos[service.id]}`)" alt="" loading="lazy">
         <div class="body">
           <h2>{{ service.title }}</h2>
           <p>{{ service.description }}</p>
@@ -46,13 +46,14 @@
 </template>
 
 <script setup>
+import { img } from '@/utils/images'
 import PageHeader from '@/components/PageHeader.vue'
 import siteConfig from '@/config/siteConfig'
 
 // foto in public/images/location, per id del servizio
 const photos = {
-  1: 'sala-colazioni-vista-frontale.jpeg',
-  4: 'area-giochi-vista-laterale.jpeg'
+  1: 'sala-colazioni-vista-frontale',
+  4: 'area-giochi-vista-laterale'
 }
 </script>
 

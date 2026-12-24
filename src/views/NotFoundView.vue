@@ -9,9 +9,13 @@
         <router-link to="/camere" class="button">Vedi le camere</router-link>
       </div>
     </div>
-    <img src="/images/location/cancello-chiuso.jpeg" alt="Il cancello chiuso della Cascina della Vachina">
+    <img :src="img('location/cancello-chiuso')" alt="Il cancello chiuso della Cascina della Vachina">
   </section>
 </template>
+
+<script setup>
+import { img } from '@/utils/images'
+</script>
 
 <style scoped>
 .not-found {

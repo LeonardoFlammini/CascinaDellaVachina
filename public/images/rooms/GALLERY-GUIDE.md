@@ -5,8 +5,8 @@ Le foto in cartella vengono trovate in automatico: non serve elencarle nel codic
 
 ## Nomi dei file
 
-- Qualsiasi nome `.jpg`/`.jpeg`/`.png`/`.webp`, ad esempio `camera-chiara-letto.jpeg`, `bagno-chiara-2.jpeg`.
-- `camera-<slug>-letto.jpeg` è la prima foto del carosello.
+- Qualsiasi nome preferibilmente `.webp` (usa `node scripts/convert-images.mjs`), ad esempio `camera-chiara-letto.webp`, `bagno-chiara-2.webp`.
+- `camera-<slug>-letto` (l'estensione non conta) è la prima foto del carosello.
 - Le altre seguono l'ordine del primo numero nel nome (senza numero vengono prima).
 - La copertina nella lista camere è scelta dal suffisso del nome (vedi `RoomsView.vue`).
 
@@ -17,6 +17,6 @@ Le foto in cartella vengono trovate in automatico: non serve elencarle nel codic
 
 ## Consigli
 
-- Larghezza consigliata 1600 px, formato JPG, idealmente sotto 500 KB (molte foto attuali pesano 3-7 MB: vedi `TODO.local.md`).
+- Lo script porta il lato lungo a 2000 px, WebP qualità 80.
 - Luce naturale, ambiente in ordine; includi vista d'insieme, letto, bagno, dettagli.
 - Le foto si aprono a schermo intero al clic; nel carosello sono ritagliate (`object-fit: cover`).

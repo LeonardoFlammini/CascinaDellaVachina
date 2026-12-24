@@ -1,6 +1,6 @@
 ﻿<template>
   <div class="location">
-    <PageHeader title="Dove Siamo" image="/images/gallery/vista-poggio-bustone.jpeg" />
+    <PageHeader title="Dove Siamo" image="gallery/vista-poggio-bustone" />
 
     <section class="arrive" aria-labelledby="arrive-title">
       <h2 id="arrive-title" class="sr-only">Come raggiungerci</h2>
@@ -45,7 +45,7 @@
       <h2 id="around-title">Nei dintorni</h2>
       <div class="places">
         <article v-for="place in siteConfig.attractions" :key="place.id" :class="['place', { photo: photos[place.id] }]">
-          <img v-if="photos[place.id]" :src="`/images/gallery/${photos[place.id]}`" alt="" loading="lazy">
+          <img v-if="photos[place.id]" :src="img(`gallery/${photos[place.id]}`)" alt="" loading="lazy">
           <div>
             <p class="km">{{ place.distance }}</p>
             <h3>{{ place.name }}</h3>
@@ -68,6 +68,7 @@
 </template>
 
 <script setup>
+import { img } from '@/utils/images'
 import PageHeader from '@/components/PageHeader.vue'
 import { ref, onMounted } from 'vue'
 import { siteConfig } from '@/config/siteConfig'
@@ -90,8 +91,8 @@ const acceptMaps = () => {
 
 // foto in public/images/gallery, per id dell'attrazione
 const photos = {
-  3: 'prati-san-giacomo.jpeg',
-  5: 'lago-lungo.jpeg'
+  3: 'prati-san-giacomo',
+  5: 'lago-lungo'
 }
 
 // link semplice: nessun contenuto di Google viene caricato prima del clic

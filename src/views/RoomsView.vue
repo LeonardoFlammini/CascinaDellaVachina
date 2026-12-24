@@ -1,6 +1,6 @@
 ﻿<template>
   <div class="rooms">
-    <PageHeader title="Le Nostre Camere" image="/images/rooms/francesco/camera-francesco-letto.jpeg" />
+    <PageHeader title="Le Nostre Camere" image="rooms/francesco/camera-francesco-letto" />
 
     <div class="rooms-grid">
       <router-link 
@@ -31,6 +31,7 @@
 </template>
 
 <script setup>
+import { images } from '@/utils/images'
 import PageHeader from '@/components/PageHeader.vue'
 import LazyImg from '@/components/LazyImg.vue'
 import { rooms as allRooms } from '@/config/rooms'
@@ -43,18 +44,12 @@ onMounted(() => {
   if (route.hash) document.getElementById(route.hash.slice(1))?.focus({ preventScroll: true })
 })
 
-// Carica tutte le immagini rooms tramite Vite (gestisce base URL e hash automaticamente)
-const allRoomImages = import.meta.glob(
-  '/public/images/rooms/**/*.{jpg,jpeg,png,webp}',
-  { eager: true, query: '?url', import: 'default' }
-)
-
-function getRoomImage(filename) {
-  const entry = Object.entries(allRoomImages).find(([path]) => path.endsWith(filename))
-  return entry ? entry[1] : ''
+// La copertina è la foto rooms/<slug>/<cover> (senza estensione)
+function getRoomImage(room) {
+  return images[`rooms/${room.slug}/${room.cover}`] ?? ''
 }
 
-const rooms = allRooms.map((room) => ({ ...room, image: getRoomImage(room.cover) }))
+const rooms = allRooms.map((room) => ({ ...room, image: getRoomImage(room) }))
 </script>
 
 <style scoped>
