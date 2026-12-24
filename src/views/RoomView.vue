@@ -11,79 +11,63 @@
       </section>
       <div class="room-main">
         <div class="room-info">
-          <section class="section">
-            <h2>Descrizione</h2>
-            <p>{{ room.description }}</p>
+          <p class="tile intro">{{ room.description }}</p>
+
+          <dl class="facts">
+            <div v-for="feature in room.features" :key="feature.label" class="tile">
+              <LineIcon :name="feature.label" class="badge" />
+              <dt>{{ feature.label }}</dt>
+              <dd>{{ feature.value }}</dd>
+            </div>
+          </dl>
+
+          <section class="tile" aria-labelledby="amenities-title">
+            <h2 id="amenities-title">In camera</h2>
+            <ul class="amenities">
+              <li v-for="amenity in room.amenities" :key="amenity"><LineIcon :name="amenity" />{{ amenity }}</li>
+            </ul>
           </section>
 
-          <section class="section">
-            <h2>Caratteristiche</h2>
-            <div class="features-grid">
-              <div v-for="feature in room.features" :key="feature.label" class="feature-item">
-                <span class="icon">{{ feature.icon }}</span>
-                <div>
-                  <strong>{{ feature.label }}</strong>
-                  <p>{{ feature.value }}</p>
-                </div>
+          <section class="tile" aria-labelledby="stay-title">
+            <h2 id="stay-title">Il tuo soggiorno</h2>
+            <dl class="stay">
+              <div>
+                <LineIcon name="Check-in" class="badge" />
+                <dt>Check-in</dt>
+                <dd>{{ siteConfig.checkIn.from }} – {{ siteConfig.checkIn.to }}</dd>
               </div>
-            </div>
-          </section>
-
-          <section class="section">
-            <h2>Servizi</h2>
-            <div class="amenities-list">
-              <span v-for="amenity in room.amenities" :key="amenity" class="amenity">{{ amenity }}</span>
-            </div>
-          </section>
-
-          <section class="section">
-            <h2>Informazioni utili</h2>
-            <div class="info-boxes">
-              <div class="info-box">
-                <h3>Check-in</h3>
-                <p>Dalle {{ siteConfig.checkIn.from }} alle {{ siteConfig.checkIn.to }}</p>
+              <div>
+                <LineIcon name="Check-out" class="badge" />
+                <dt>Check-out</dt>
+                <dd>entro le {{ siteConfig.checkOut.time }}</dd>
               </div>
-              <div class="info-box">
-                <h3>Check-out</h3>
-                <p>Entro le {{ siteConfig.checkOut.time }}</p>
+              <div>
+                <LineIcon name="Colazione" class="badge" />
+                <dt>Colazione inclusa</dt>
+                <dd>8:00 – 10:00</dd>
               </div>
-              <div class="info-box">
-                <h3>Colazione</h3>
-                <p>Inclusa nel prezzo (8:00-10:00)</p>
-              </div>
-            </div>
+            </dl>
           </section>
         </div>
 
-        <aside class="booking-sidebar">
-          <div class="price-card">
-            <div class="price-header">
-              <span class="price-label">Da</span>
-              <span class="price-amount">{{ room.price }}€</span>
-              <span class="price-period">per notte</span>
-            </div>
-            <router-link to="/contatti" class="btn-book-now">Prenota ora</router-link>
-            <div class="price-info">
-              <p>✓ Colazione inclusa</p>
-              <p>✓ Wi-Fi gratuito</p>
-              <p>✓ {{ siteConfig.policies.cancellation }}</p>
-            </div>
-          </div>
-
-          <div class="contact-card">
-            <h3>Hai domande?</h3>
-            <p>Contattaci per maggiori informazioni</p>
-            <router-link to="/contatti" class="btn-contact">Contattaci</router-link>
-          </div>
+        <aside class="booking-card" aria-label="Prenotazione">
+          <p class="price">Da <strong>{{ room.price }}€</strong> per notte</p>
+          <router-link to="/contatti" class="book">Prenota ora</router-link>
+          <a :href="getWhatsAppLink(`Ciao, vorrei informazioni sulla ${room.name}`)" target="_blank" rel="noopener" class="ask">Chiedi su WhatsApp</a>
+          <ul>
+            <li><LineIcon name="Colazione" />Colazione inclusa</li>
+            <li><LineIcon name="Wi-Fi gratuito" />Wi-Fi gratuito</li>
+            <li><LineIcon name="calendar" />{{ siteConfig.policies.cancellation }}</li>
+          </ul>
         </aside>
       </div>
 
-      <section class="section back-section">
+      <div class="back-section">
         <router-link :to="{ path: '/camere', hash: `#${room.slug}` }" class="btn-back">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg>
           Torna alle camere
         </router-link>
-      </section>
+      </div>
     </div>
   </div>
 </template>
@@ -91,7 +75,8 @@
 <script setup>
 import { computed } from 'vue'
 import ImageCarousel from '@/components/ImageCarousel.vue'
-import siteConfig from '@/config/siteConfig'
+import LineIcon from '@/components/LineIcon.vue'
+import siteConfig, { getWhatsAppLink } from '@/config/siteConfig'
 import { rooms } from '@/config/rooms'
 import { images } from '@/utils/images'
 
@@ -117,22 +102,15 @@ const roomImages = computed(() =>
 </script>
 
 <style scoped>
-
-.gallery-section {
-  margin-bottom: 3rem;
-}
-
 .container {
+  width: calc(100% - 2rem);
   max-width: 1200px;
-  margin: 0 auto;
-  padding: 4rem 20px;
+  margin: 0.75rem auto 0;
+  padding: 0;
+  text-align: left;
 }
 
 /* Freccia indietro e nome camera stanno sopra la foto */
-.room-detail > .container {
-  padding-top: 1.5rem;
-}
-
 .room-name,
 .back-arrow {
   position: absolute;
@@ -185,213 +163,174 @@ const roomImages = computed(() =>
 
 .room-main {
   display: grid;
-  grid-template-columns: 1fr 350px;
-  gap: 3rem;
-  margin-bottom: 3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 30%);
+  align-items: start;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
 }
 
 .room-info {
-  flex: 1;
-}
-
-.section {
-  margin-bottom: 3rem;
-}
-
-.section h2 {
-  color: var(--color-text-primary);
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--color-primary);
-}
-
-.section p {
-  color: var(--color-text-secondary);
-  line-height: 1.8;
-  font-size: 1.1rem;
-}
-
-.features-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
 }
 
-.feature-item {
-  display: flex;
-  gap: 1rem;
-  padding: 1.5rem;
+.tile {
+  padding: 1.75rem;
+  border-radius: var(--radius-2xl);
   background: var(--color-bg-secondary);
-  border-radius: var(--radius-lg);
 }
 
-.feature-item .icon {
-  font-size: 2rem;
-}
-
-.feature-item strong {
-  color: var(--color-text-primary);
-  display: block;
-  margin-bottom: 0.3rem;
-}
-
-.feature-item p {
-  color: var(--color-text-tertiary);
+.intro {
   margin: 0;
-  font-size: 1rem;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xl);
+  line-height: 1.7;
 }
 
-.amenities-list {
+h2 {
+  margin-bottom: 1rem;
+  font-size: var(--font-size-2xl);
+}
+
+dl,
+dd,
+ul {
+  margin: 0;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+dt {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-size-sm);
+}
+
+dd {
+  color: var(--color-text-primary);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.amenities {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
 }
 
-.amenity {
-  background-color: var(--color-bg-tertiary);
-  color: var(--color-text-secondary);
-  padding: 0.6rem 1rem;
+.amenities li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
   border-radius: var(--radius-sm);
-  font-size: 0.95rem;
+  background: var(--color-bg-primary);
   font-weight: 500;
 }
 
-.info-boxes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+.stay {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
 }
 
-.info-box {
-  background: var(--color-bg-secondary);
-  padding: 1.5rem;
-  border-radius: var(--radius-lg);
-  text-align: center;
-}
-
-.info-box h3 {
-  color: var(--color-text-primary);
-  margin-bottom: 0.5rem;
-}
-
-.info-box p {
-  color: var(--color-text-tertiary);
-  margin: 0;
-  font-size: 1rem;
-}
-
-.booking-sidebar {
+/* la card resta in vista mentre si legge, sotto l'header */
+.booking-card {
   position: sticky;
-  top: 20px;
-  height: fit-content;
-}
-
-.price-card {
-  background: white;
-  border: 2px solid var(--color-primary);
-  border-radius: var(--radius-lg);
-  padding: 2rem;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.price-header {
-  text-align: center;
-  margin-bottom: 1.5rem;
-}
-
-.price-label {
-  display: block;
-  color: var(--color-text-tertiary);
-  font-size: 0.9rem;
-  margin-bottom: 0.3rem;
-}
-
-.price-amount {
-  display: block;
-  font-size: 3rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  line-height: 1;
-}
-
-.price-period {
-  display: block;
-  color: var(--color-text-tertiary);
-  font-size: 0.95rem;
-  margin-top: 0.3rem;
-}
-
-.btn-book-now {
-  display: block;
-  width: 100%;
-  padding: 1rem;
-  background-color: var(--color-primary-dark);
+  top: 130px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  border-radius: var(--radius-2xl);
+  background: var(--color-bg-dark);
   color: white;
-  text-decoration: none;
-  text-align: center;
-  border-radius: var(--radius-lg);
+}
+
+.price {
+  margin: 0;
+}
+
+.price strong {
+  display: block;
+  font-size: var(--font-size-4xl, 3rem);
+  line-height: 1.1;
+}
+
+.book,
+.ask {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: var(--radius-md);
   font-weight: 600;
-  font-size: 1.1rem;
-  transition: background-color 0.3s;
-  margin-bottom: 1.5rem;
 }
 
-.btn-book-now:hover {
-  background-color: var(--color-primary-darker);
+.book,
+.book:hover {
+  background: var(--color-primary-dark);
+  color: white;
 }
 
-.price-info {
-  padding-top: 1.5rem;
-  border-top: 1px solid #eee;
+.book:hover {
+  background: var(--color-primary-darker);
 }
 
-.price-info p {
-  color: var(--color-text-secondary);
-  margin: 0.5rem 0;
-  font-size: 0.95rem;
+.ask {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: white;
 }
 
-.contact-card {
-  background: var(--color-bg-secondary);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem;
-  text-align: center;
+.ask:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
 }
 
-.contact-card h3 {
-  color: var(--color-text-primary);
-  margin-bottom: 0.5rem;
+.booking-card ul {
+  padding: 0.75rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  list-style: none;
 }
 
-.contact-card p {
-  color: var(--color-text-tertiary);
-  margin-bottom: 1rem;
-  font-size: 0.95rem;
+.booking-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.25rem 0;
 }
 
-.btn-contact {
-  display: inline-block;
-  padding: 0.8rem 2rem;
-  background-color: white;
+.amenities svg {
   color: var(--color-primary-dark);
-  text-decoration: none;
-  border: 2px solid var(--color-primary);
-  border-radius: var(--radius-lg);
-  font-weight: 600;
-  transition: all 0.3s;
 }
 
-.btn-contact:hover {
-  background-color: var(--color-primary-dark);
-  color: white;
+.booking-card li svg {
+  color: var(--color-primary-light);
+}
+
+/* icona in un riquadro squircle, come i recapiti del sito */
+.badge {
+  box-sizing: content-box;
+  display: block;
+  margin-bottom: 0.625rem;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-primary);
+  color: var(--color-primary-dark);
 }
 
 .back-section {
+  margin-top: 2rem;
   text-align: center;
-  padding-top: 2rem;
-  border-top: 1px solid #eee;
 }
 
 .btn-back {
@@ -413,21 +352,44 @@ const roomImages = computed(() =>
   color: white;
 }
 
-@media (max-width: 968px) {
+/* tablet: restano le due colonne, con riquadri più stretti */
+@media (max-width: 900px) {
+  .tile,
+  .booking-card {
+    padding: 1.25rem;
+  }
+
+  .facts {
+    gap: 0.5rem;
+  }
+
+  .facts .tile {
+    padding: 0.875rem 0.625rem;
+  }
+
+  .facts dd {
+    font-size: var(--font-size-sm);
+  }
+
+  .intro {
+    font-size: var(--font-size-base);
+  }
+}
+
+@media (max-width: 700px) {
   .room-main {
     grid-template-columns: 1fr;
   }
 
-  .booking-sidebar {
+  /* su telefono prezzo e prenotazione subito sotto le foto */
+  .booking-card {
     position: static;
+    order: -1;
   }
 
-  .features-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .info-boxes {
-    grid-template-columns: 1fr;
+  .price strong {
+    display: inline;
+    font-size: var(--font-size-3xl);
   }
 }
 </style>
