@@ -44,13 +44,12 @@ onMounted(() => {
   if (route.hash) document.getElementById(route.hash.slice(1))?.focus({ preventScroll: true })
 })
 
-// La copertina è la foto in rooms/ il cui nome finisce con room.cover (senza estensione)
-function getRoomImage(cover) {
-  const entry = Object.entries(images).find(([key]) => key.startsWith('rooms/') && key.endsWith(`/${cover}`))
-  return entry ? entry[1] : ''
+// La copertina è la foto rooms/<slug>/<cover> (senza estensione)
+function getRoomImage(room) {
+  return images[`rooms/${room.slug}/${room.cover}`] ?? ''
 }
 
-const rooms = allRooms.map((room) => ({ ...room, image: getRoomImage(room.cover) }))
+const rooms = allRooms.map((room) => ({ ...room, image: getRoomImage(room) }))
 </script>
 
 <style scoped>

@@ -21,7 +21,9 @@ for await (const file of walk(ROOT)) {
   const out = file.slice(0, -extname(file).length) + '.webp'
   before += (await stat(file)).size
   await sharp(file).rotate().resize({ width: 2000, height: 2000, fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(out)
-  after += (await stat(out)).size
+  const size = (await stat(out)).size
+  if (!size) throw new Error(`Conversione fallita, originale conservato: ${file}`)
+  after += size
   await unlink(file)
 }
 console.log(`${(before / 1e6).toFixed(0)} MB -> ${(after / 1e6).toFixed(0)} MB`)
