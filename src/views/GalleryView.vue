@@ -1,6 +1,6 @@
 ﻿<template>
   <div class="gallery">
-    <PageHeader title="Galleria Fotografica" image="/images/gallery/lago-lungo-pontile.jpeg" />
+    <PageHeader title="Galleria Fotografica" image="gallery/lago-lungo-pontile" />
 
     <div class="container">
       <!-- Category Filters -->

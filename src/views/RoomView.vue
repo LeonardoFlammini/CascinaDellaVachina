@@ -93,24 +93,23 @@ import { computed } from 'vue'
 import ImageCarousel from '@/components/ImageCarousel.vue'
 import siteConfig from '@/config/siteConfig'
 import { rooms } from '@/config/rooms'
+import { images } from '@/utils/images'
 
 const props = defineProps({ slug: { type: String, required: true } })
-
-const imageModules = import.meta.glob('/public/images/rooms/*/*.{jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' })
 
 const room = computed(() => rooms.find((r) => r.slug === props.slug))
 
 // Le foto della cartella della camera: prima il letto, poi per numero nel nome file
 const roomImages = computed(() =>
-  Object.entries(imageModules)
-    .filter(([path]) => path.includes(`/rooms/${props.slug}/`))
-    .map(([path, url]) => {
-      const filename = path.split('/').pop()
+  Object.entries(images)
+    .filter(([key]) => key.startsWith(`rooms/${props.slug}/`))
+    .map(([key, url]) => {
+      const filename = key.split('/').pop()
       return {
         src: url,
         alt: `${room.value.name} - ${filename}`,
         // La foto del letto apre il carosello
-        order: filename === `camera-${props.slug}-letto.jpeg` ? 0 : parseInt(filename.match(/\d+/)?.[0] || '999')
+        order: filename === `camera-${props.slug}-letto` ? 0 : parseInt(filename.match(/\d+/)?.[0] || '999')
       }
     })
     .sort((a, b) => a.order - b.order)

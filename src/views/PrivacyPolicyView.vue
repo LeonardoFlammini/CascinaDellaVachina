@@ -1,6 +1,6 @@
 ﻿<template>
   <div class="privacy-policy">
-    <PageHeader title="Privacy Policy" image="/images/gallery/vite.jpeg" />
+    <PageHeader title="Privacy Policy" image="gallery/vite" />
 
     <div class="container">
       <div class="privacy-content">

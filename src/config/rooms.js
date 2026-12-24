@@ -4,7 +4,7 @@ export const rooms = [
     slug: 'chiara',
     name: 'Camera Chiara',
     price: 60,
-    cover: 'camera-chiara-letto.jpeg',
+    cover: 'camera-chiara-letto',
     // Card nella lista camere
     summary: 'Camera luminosa e accogliente con vista sul giardino, perfetta per coppie.',
     capacity: 2,
@@ -24,7 +24,7 @@ export const rooms = [
     slug: 'elena',
     name: 'Camera Elena',
     price: 60,
-    cover: 'camera-elena-letto.jpeg',
+    cover: 'camera-elena-letto',
     // Card nella lista camere
     summary: 'Elegante camera doppia con arredi raffinati e atmosfera rilassante.',
     capacity: 2,
@@ -44,7 +44,7 @@ export const rooms = [
     slug: 'giovanna',
     name: 'Camera Giovanna',
     price: 60,
-    cover: 'camera-giovanna-letto.jpeg',
+    cover: 'camera-giovanna-letto',
     // Card nella lista camere
     summary: 'Briosa e luminosa camera ideale per coppie.',
     capacity: 4,
@@ -64,7 +64,7 @@ export const rooms = [
     slug: 'francesco',
     name: 'Camera Francesco',
     price: 104,
-    cover: 'camera-francesco-vista-laterale.jpeg',
+    cover: 'camera-francesco-vista-laterale',
     // Card nella lista camere
     summary: 'Camera spaziosa con letti confortevoli, ideale per famiglie o gruppi.',
     capacity: 4,
@@ -84,7 +84,7 @@ export const rooms = [
     slug: 'alice',
     name: 'Camera Alice',
     price: 60,
-    cover: 'camera-alice-letto-2.jpeg',
+    cover: 'camera-alice-letto-2',
     // Card nella lista camere
     summary: 'Briosa e luminosa camera ideale per coppie.',
     capacity: 2,

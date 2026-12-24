@@ -1,6 +1,6 @@
 <template>
   <div class="contacts">
-    <PageHeader title="Prenota" image="/images/hero/cancello-aperto.jpeg" />
+    <PageHeader title="Prenota" image="hero/cancello-aperto" />
 
     <div class="content">
       <a v-if="siteConfig.booking.url" :href="siteConfig.booking.url" target="_blank" rel="noopener" class="booking">

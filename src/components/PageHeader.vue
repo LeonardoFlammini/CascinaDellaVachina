@@ -1,14 +1,15 @@
 <template>
   <header class="page-header">
-    <img :src="image" alt="">
+    <img :src="img(image)" alt="">
     <h1>{{ title }}</h1>
   </header>
 </template>
 
 <script setup>
+import { img } from '@/utils/images'
 defineProps({
   title: { type: String, required: true },
-  image: { type: String, required: true }
+  image: { type: String, required: true } // chiave senza estensione, es. 'hero/cancello-aperto'
 })
 </script>
 

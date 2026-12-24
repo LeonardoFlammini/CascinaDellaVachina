@@ -3,7 +3,7 @@
     <!-- Hero Section -->
     <section class="home-hero">
       <div class="tile main">
-        <img src="/images/hero/cancello-aperto.jpeg" alt="Il cancello aperto della Cascina della Vachina" fetchpriority="high">
+        <img :src="img('hero/cancello-aperto')" alt="Il cancello aperto della Cascina della Vachina" fetchpriority="high">
         <div class="hero-content">
           <h1>Benvenuti alla Cascina della Vachina</h1>
           <div class="hero-actions">
@@ -13,11 +13,11 @@
         </div>
       </div>
       <router-link to="/galleria" class="tile link">
-        <img src="/images/gallery/lago-lungo-pontile.jpeg" alt="">
+        <img :src="img('gallery/lago-lungo-pontile')" alt="">
         <span>Galleria <span aria-hidden="true">→</span></span>
       </router-link>
       <router-link to="/dove-siamo" class="tile link">
-        <img src="/images/gallery/poggio-bustone-vicolo.jpeg" alt="">
+        <img :src="img('gallery/poggio-bustone-vicolo')" alt="">
         <span>Dove siamo <span aria-hidden="true">→</span></span>
       </router-link>
     </section>
@@ -31,7 +31,7 @@
       <h2 id="mosaic-title" class="sr-only">La vita in cascina</h2>
 
       <article class="card photo breakfast">
-        <img src="/images/location/sala-colazioni-vista-frontale.jpeg" alt="La sala colazioni" loading="lazy">
+        <img :src="img('location/sala-colazioni-vista-frontale')" alt="La sala colazioni" loading="lazy">
         <div>
           <h3>La mattina comincia a tavola</h3>
           <p>Prodotti freschi e locali, per partire con gusto.</p>
@@ -44,7 +44,7 @@
       </article>
 
       <article class="card photo">
-        <img src="/images/gallery/prati-san-giacomo.jpeg" alt="I prati di San Giacomo" loading="lazy">
+        <img :src="img('gallery/prati-san-giacomo')" alt="I prati di San Giacomo" loading="lazy">
         <div>
           <h3>Natura a pochi passi</h3>
         </div>
@@ -78,6 +78,7 @@
 </template>
 
 <script setup>
+import { img } from '@/utils/images'
 import { getWhatsAppLink } from '@/config/siteConfig'
 </script>
 
