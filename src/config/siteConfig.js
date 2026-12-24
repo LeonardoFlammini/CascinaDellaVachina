@@ -261,7 +261,9 @@ export const siteConfig = {
     { place: 'Farmacia', distance: '3 km' },
     { place: 'Ospedale', distance: '16 km' }
   ],
+
   
+  //TODO: Rivedere Seo, mi serve indicizazzione per b&B Rieti e poggio bustone
   // ========== SEO & METADATA ==========
   seo: {
     title: 'Cascina della Vachina - B&B nel cuore della campagna',

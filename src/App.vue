@@ -10,7 +10,8 @@ const isDev = import.meta.env.DEV
 
 <template>
   <div id="app">
-    <template v-if="isDev">
+    <!-- <template v-if="isDev"> -->
+    <template v-if="0">
       <ColorSwitcher />
       <div class="dev-offset"></div>
     </template>
