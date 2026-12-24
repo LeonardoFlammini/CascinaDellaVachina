@@ -8,7 +8,7 @@
         <div class="body">
           <h2>{{ service.title }}</h2>
           <p>{{ service.description }}</p>
-          <ul>
+          <ul v-if="service.details">
             <li v-for="detail in service.details" :key="detail">{{ detail }}</li>
           </ul>
           <router-link v-if="service.id === 6" to="/dove-siamo" class="more">Scopri i dintorni <span aria-hidden="true">→</span></router-link>

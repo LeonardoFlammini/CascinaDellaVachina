@@ -110,11 +110,9 @@ export const siteConfig = {
       id: 1,
       icon: '🥐',
       title: 'Colazione',
-      description: 'Inizia la giornata con la nostra colazione genuina',
+      description: 'La colazione è un buffet genuino di prodotti freschi: dal dolce al salato, caffè e bevande calde, con opzioni per celiaci, intolleranti al lattosio e vegetariani. Nei mesi più caldi potete farla all\'aperto. Vi servite da soli, e per questo vi chiediamo la cortesia di lavare le stoviglie che usate.',
       details: [
         'Prodotti freschi e locali',
-        'Torte artigianali',
-        'Marmellate artigianali',
         'Caffè e bevande calde',
         'Opzioni per celiaci, intolleranti al lattosio e vegetariani',
         'Possibilità di colazione all\'aperto nei mesi più caldi'
