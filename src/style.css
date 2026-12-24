@@ -4,7 +4,7 @@
  */
 
 /* Import Design System */
-@import './styles/colors.css';
+@import './styles/colors4.css';
 @import './styles/typography.css';
 @import './styles/interactions.css';
 
@@ -296,4 +296,13 @@ button, input, select, textarea {
     right: 0;
     border-right-color: var(--border);
   }
+}
+
+/* ========== HERO ========== */
+.hero {
+  position: relative;
+  z-index: 1; /* sopra il contenuto, così l'ombra resta visibile */
+  margin: 0.75rem 1rem 0;
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
 }

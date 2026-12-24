@@ -1,23 +1,20 @@
-<template>
+﻿<template>
   <div class="privacy-policy">
-    <div class="page-header">
-      <div class="container">
-        <h1>Privacy Policy</h1>
-        <p>Informativa sul trattamento dei dati personali</p>
-      </div>
-    </div>
+    <PageHeader title="Privacy Policy" image="gallery/vite" />
 
     <div class="container">
       <div class="privacy-content">
         <div class="last-update">
-          Ultimo aggiornamento: 17 maggio 2026
+          Ultimo aggiornamento: 18 dicembre 2026
         </div>
 
         <section class="privacy-section">
           <h2>1. Titolare del Trattamento</h2>
           <p>
-            Il Titolare del trattamento dei dati personali è <strong>{{ siteConfig.name }}</strong>,<br>
-            con sede in {{ getFullAddress() }}<br>
+            Il Titolare del trattamento dei dati personali è <strong>{{ siteConfig.company.legalName }}</strong>
+            (gestore di {{ siteConfig.name }}),<br>
+            con sede legale in {{ getCompanyAddress() }}<br>
+            P. IVA {{ siteConfig.company.vatNumber }} · C.F. {{ siteConfig.company.taxCode }}<br>
             Email: <a :href="getEmailLink()">{{ siteConfig.contact.email }}</a><br>
             Telefono: <a :href="getPhoneLink()">{{ siteConfig.contact.phone }}</a>
           </p>
@@ -66,7 +63,7 @@
           </div>
         </section>
 
-        <section class="privacy-section">
+        <section id="cookie" class="privacy-section">
           <h2>4. Cookie e Tecnologie di Tracciamento</h2>
           
           <h3>4.1 Cookie Tecnici</h3>
@@ -229,12 +226,13 @@
           <div class="contact-info">
             <p><strong>Email:</strong> <a :href="getEmailLink()">{{ siteConfig.contact.email }}</a></p>
             <p><strong>Telefono:</strong> <a :href="getPhoneLink()">{{ siteConfig.contact.phone }}</a></p>
-            <p><strong>Indirizzo:</strong> {{ getFullAddress() }}</p>
+            <p><strong>Sede legale:</strong> {{ getCompanyAddress() }}</p>
+            <p><strong>Struttura:</strong> {{ getFullAddress() }}</p>
           </div>
         </section>
 
         <div class="back-link">
-          <router-link to="/contatti" class="btn-primary">← Torna ai Contatti</router-link>
+          <router-link to="/contatti" class="btn-primary">← Torna a Prenota</router-link>
         </div>
       </div>
     </div>
@@ -242,34 +240,13 @@
 </template>
 
 <script setup>
-import { siteConfig, getFullAddress, getPhoneLink, getEmailLink } from '@/config/siteConfig'
+import PageHeader from '@/components/PageHeader.vue'
+import { siteConfig, getFullAddress, getCompanyAddress, getPhoneLink, getEmailLink } from '@/config/siteConfig'
 </script>
 
 <style scoped>
 .privacy-policy {
   min-height: 100vh;
-}
-
-.page-header {
-  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-              url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200') center/cover;
-  color: white;
-  padding: 4rem 0;
-  text-align: center;
-}
-
-.page-header h1 {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-  font-weight: 700;
-  color: white;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
-}
-
-.page-header p {
-  font-size: 1.2rem;
-  color: white;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
 }
 
 .privacy-content {
@@ -279,13 +256,18 @@ import { siteConfig, getFullAddress, getPhoneLink, getEmailLink } from '@/config
 }
 
 .last-update {
-  background-color: #f8f9fa;
+  background-color: var(--color-bg-secondary);
   padding: 1rem;
   border-left: 4px solid var(--color-primary);
   margin-bottom: 2rem;
   font-size: 0.9rem;
   color: var(--color-text-secondary);
   font-style: italic;
+}
+
+/* Link diretto a #cookie: lo scorrimento nativo del browser ignora l'offset del router */
+#cookie {
+  scroll-margin-top: 150px;
 }
 
 .privacy-section {
@@ -331,7 +313,7 @@ import { siteConfig, getFullAddress, getPhoneLink, getEmailLink } from '@/config
 }
 
 .privacy-section a {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   text-decoration: none;
   font-weight: 600;
 }
@@ -344,7 +326,7 @@ import { siteConfig, getFullAddress, getPhoneLink, getEmailLink } from '@/config
 .warning-box,
 .contact-box {
   padding: 1.5rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   margin: 1.5rem 0;
 }
 
@@ -369,7 +351,7 @@ import { siteConfig, getFullAddress, getPhoneLink, getEmailLink } from '@/config
 }
 
 .contact-box {
-  background-color: #f8f9fa;
+  background-color: var(--color-bg-secondary);
   border-left: 4px solid var(--color-primary);
 }
 
@@ -388,13 +370,13 @@ import { siteConfig, getFullAddress, getPhoneLink, getEmailLink } from '@/config
 .right-card {
   background: white;
   padding: 1.5rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   border-left: 4px solid var(--color-primary);
 }
 
 .right-card h4 {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   margin-bottom: 0.5rem;
   font-size: 1.1rem;
 }
@@ -406,9 +388,9 @@ import { siteConfig, getFullAddress, getPhoneLink, getEmailLink } from '@/config
 }
 
 .contact-info {
-  background: #f8f9fa;
+  background: var(--color-bg-secondary);
   padding: 1.5rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   margin-top: 1rem;
 }
 
@@ -421,33 +403,26 @@ import { siteConfig, getFullAddress, getPhoneLink, getEmailLink } from '@/config
   text-align: center;
   margin-top: 3rem;
   padding-top: 2rem;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--color-border);
 }
 
 .btn-primary {
   display: inline-block;
-  background-color: var(--color-primary);
+  background-color: var(--color-primary-dark);
   color: white;
   padding: 0.8rem 2rem;
-  border-radius: 5px;
+  border-radius: var(--radius-md);
   text-decoration: none;
   font-weight: 600;
   transition: background-color 0.3s, transform 0.3s;
 }
 
 .btn-primary:hover {
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-primary-darker);
   transform: translateY(-2px);
 }
 
 @media (max-width: 768px) {
-  .page-header {
-    padding: 2rem 0;
-  }
-
-  .page-header h1 {
-    font-size: 1.8rem;
-  }
 
   .privacy-content {
     padding: 2rem 1rem;

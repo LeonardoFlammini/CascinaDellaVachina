@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <header class="header">
     <div class="container">
       <div class="header-content">
@@ -19,7 +19,7 @@
           <router-link to="/servizi" class="nav-link" @click="closeMenu">Servizi</router-link>
           <router-link to="/dove-siamo" class="nav-link" @click="closeMenu">Dove Siamo</router-link>
           <router-link to="/galleria" class="nav-link" @click="closeMenu">Galleria</router-link>
-          <router-link to="/contatti" class="nav-link" @click="closeMenu">Contatti</router-link>
+          <router-link to="/contatti" class="nav-cta" @click="closeMenu">Prenota</router-link>
         </nav>
       </div>
     </div>
@@ -43,11 +43,17 @@ const closeMenu = () => {
 <style scoped>
 .header {
   width: 100%;
-  background-color: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 0.75rem 1rem 0;
   position: sticky;
   top: 0;
   z-index: 100;
+}
+
+/* Barra flottante arrotondata */
+.header > .container {
+  background-color: #fff;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
 .header-content {
@@ -59,7 +65,7 @@ const closeMenu = () => {
 
 .logo {
   text-decoration: none;
-  color: #2c3e50;
+  color: var(--color-text-primary);
 }
 
 .logo img {
@@ -76,22 +82,40 @@ const closeMenu = () => {
 
 .nav {
   display: flex;
-  gap: 2rem;
+  gap: 0.25rem;
 }
 
 .nav-link {
   text-decoration: none;
-  color: #2c3e50;
+  color: var(--color-text-primary);
   font-weight: 500;
-  transition: color 0.3s;
-  padding: 0.5rem 0;
-  border-bottom: 2px solid transparent;
+  transition: color 0.3s, background-color 0.3s;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-md);
 }
 
 .nav-link:hover,
 .nav-link.router-link-active {
-  color: #42b983;
-  border-bottom-color: #42b983;
+  color: var(--color-primary-dark);
+  background-color: var(--color-bg-secondary);
+}
+
+/* Prenota: bottone staccato dalle altre voci */
+.nav-cta {
+  margin-left: 1rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-dark);
+  color: white;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.3s;
+}
+
+.nav-cta:hover,
+.nav-cta.router-link-active {
+  background: var(--color-primary-darker);
+  color: white;
 }
 
 /* Hamburger Menu Button */
@@ -109,7 +133,7 @@ const closeMenu = () => {
 .hamburger span {
   width: 25px;
   height: 3px;
-  background-color: #2c3e50;
+  background-color: var(--color-bg-dark);
   transition: all 0.3s;
   border-radius: 2px;
 }
@@ -143,10 +167,19 @@ const closeMenu = () => {
     background: white;
     flex-direction: column;
     gap: 0;
+    margin-top: 0.5rem;
+    border-radius: var(--radius-lg);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.3s ease-in-out;
+  }
+
+  .nav-cta {
+    align-self: center;
+    width: calc(100% - 2rem);
+    margin: 0.5rem 0 1rem;
+    padding: 0.875rem;
   }
 
   .nav.open {
@@ -155,15 +188,12 @@ const closeMenu = () => {
 
   .nav-link {
     padding: 1rem 1.5rem;
-    border-bottom: 1px solid #f0f0f0;
-    border-bottom-color: transparent;
   }
 
   .nav-link:hover,
   .nav-link.router-link-active {
-    background-color: #f8f9fa;
-    color: #42b983;
-    border-bottom-color: transparent;
+    background-color: var(--color-bg-secondary);
+    color: var(--color-primary-dark);
   }
 }
 </style>

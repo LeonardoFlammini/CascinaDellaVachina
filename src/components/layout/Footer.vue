@@ -1,19 +1,38 @@
-<template>
+﻿<template>
   <footer class="footer">
     <div class="container">
       <div class="footer-content">
-        <div class="footer-section">
-          <h3>{{ siteConfig.name }}</h3>
-          <p>{{ siteConfig.tagline }}</p>
-        </div>
-        
+        <nav class="footer-section" aria-labelledby="footer-map">
+          <h4 id="footer-map">Esplora</h4>
+          <ul class="sitemap">
+            <li v-for="page in pages" :key="page.to">
+              <router-link :to="page.to">{{ page.label }}</router-link>
+            </li>
+          </ul>
+        </nav>
+
         <div class="footer-section">
           <h4>Contatti</h4>
-          <p>📞 <a :href="getPhoneLink()">{{ siteConfig.contact.phone }}</a></p>
-          <p>📧 <a :href="getEmailLink()">{{ siteConfig.contact.email }}</a></p>
-          <p>📍 {{ getFullAddress() }}</p>
+          <div class="contacts">
+            <a :href="getPhoneLink()" class="contact">
+              <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg></span>
+              <span><strong>{{ siteConfig.contact.phone }}</strong><small>{{ siteConfig.contact.phoneHours }}</small></span>
+            </a>
+            <a :href="getEmailLink()" class="contact">
+              <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm-1 2 9 6 9-6" /></svg></span>
+              <span><strong>{{ siteConfig.contact.email }}</strong><small>Scrivici una mail</small></span>
+            </a>
+            <router-link to="/dove-siamo" class="contact">
+              <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" /></svg></span>
+              <span><strong>{{ getFullAddress() }}</strong><small>Come arrivare</small></span>
+            </router-link>
+          </div>
+          <a :href="getWhatsAppLink('Ciao, vorrei prenotare una camera presso la vostra struttura')" target="_blank" rel="noopener" class="whatsapp">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /></svg>
+            Scrivici su WhatsApp
+          </a>
         </div>
-        
+
         <div class="footer-section">
           <h4>Seguici</h4>
           <div class="social-links">
@@ -32,17 +51,19 @@
                 <path d="M12.006 4.295c-2.67 0-5.338.784-7.645 2.353H0l1.963 2.135a5.997 5.997 0 00.622 10.973 5.997 5.997 0 008.512-3.307 5.997 5.997 0 008.512 3.307 5.997 5.997 0 00.622-10.973L24 6.648h-4.361c-2.307-1.569-4.976-2.353-7.633-2.353zM7.904 9.42a3.428 3.428 0 110 6.857 3.428 3.428 0 010-6.857zm8.192 0a3.428 3.428 0 110 6.857 3.428 3.428 0 010-6.857zM7.904 11c-.902 0-1.634.731-1.634 1.634s.732 1.634 1.634 1.634a1.634 1.634 0 000-3.268zm8.192 0c-.902 0-1.634.731-1.634 1.634s.732 1.634 1.634 1.634a1.634 1.634 0 000-3.268z"/>
               </svg>
             </a>
-            <a :href="getWhatsAppLink('Ciao, vorrei prenotare una camera presso la vostra struttura')" target="_blank" rel="noopener" class="social-icon" aria-label="WhatsApp">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                 <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                </svg>
-            </a>
           </div>
         </div>
       </div>
-      
+
       <div class="footer-bottom">
-        <!-- <p>&copy; {{ currentYear }} {{ siteConfig.name }}. Tutti i diritti riservati.</p> -->
+        <nav class="footer-links" aria-label="Informazioni legali">
+          <router-link to="/privacy-policy">Privacy Policy</router-link>
+          <router-link to="/privacy-policy#cookie">Cookie Policy</router-link>
+        </nav>
+        <p class="footer-legal">
+          &copy; {{ currentYear }} {{ siteConfig.company.legalName }} · {{ getCompanyAddress() }}<br>
+          P. IVA {{ siteConfig.company.vatNumber }} · C.F. {{ siteConfig.company.taxCode }}
+        </p>
          <p>Made with ❤️ by Leonardo Flammini dev</p>
       </div>
     </div>
@@ -51,71 +72,162 @@
 
 <script setup>
 import { computed } from 'vue'
-import { siteConfig, getPhoneLink, getEmailLink, getFullAddress, getWhatsAppLink } from '@/config/siteConfig'
+import { siteConfig, getPhoneLink, getEmailLink, getFullAddress, getCompanyAddress, getWhatsAppLink } from '@/config/siteConfig'
+
+const pages = [
+  { to: '/', label: 'Home' },
+  { to: '/camere', label: 'Le Camere' },
+  { to: '/servizi', label: 'Servizi' },
+  { to: '/dove-siamo', label: 'Dove Siamo' },
+  { to: '/galleria', label: 'Galleria' },
+  { to: '/recensioni', label: 'Recensioni' },
+  { to: '/contatti', label: 'Prenota' }
+]
 
 const currentYear = computed(() => new Date().getFullYear())
 </script>
 
 <style scoped>
 .footer {
-  width: 100%;
-  background-color: #2c3e50;
+  background-color: var(--color-bg-dark);
   color: #fff;
   padding: 3rem 0 1rem;
-  margin-top: 4rem;
+  margin: 4rem 1rem 1rem;
+  border-radius: var(--radius-2xl);
 }
 
 .footer-content {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
+  grid-template-columns: 1fr 1.6fr auto;
+  gap: 3rem;
   margin-bottom: 2rem;
-}
-
-.footer-section h3 {
-  margin-top: 0;
-  color: #42b983;
+  text-align: left;
 }
 
 .footer-section h4 {
-  margin-top: 0;
-  margin-bottom: 1rem;
-}
-
-.footer-section p {
-  margin: 0.5rem 0;
+  margin: 0 0 1.25rem;
+  color: var(--color-primary-light);
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
 }
 
 .footer-section a {
   color: #fff;
   text-decoration: none;
-  transition: color 0.3s;
 }
 
-.footer-section a:hover {
-  color: #42b983;
+.sitemap {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem 1rem;
+}
+
+.sitemap a {
+  display: inline-block;
+  padding: 0.4rem 0;
+  transition: color 0.2s;
+}
+
+.sitemap a:hover {
+  color: var(--color-primary-light);
+}
+
+.contacts {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0 -0.5rem 1rem;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  transition: background-color 0.2s;
+}
+
+.contact:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.contact > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact strong {
+  display: block;
+  font-weight: 500;
+}
+
+.contact small {
+  display: block;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.contact-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-accent);
+}
+
+.contact-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.footer-section .whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--color-whatsapp);
+  color: var(--color-bg-dark);
+  font-weight: 600;
+}
+
+.whatsapp svg {
+  width: 20px;
+  height: 20px;
 }
 
 .social-links {
   display: flex;
-  gap: 1.5rem;
+  gap: 0.75rem;
 }
 
 .social-icon {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: rgba(255, 255, 255, 0.1);
-  border-radius: 50%;
+  border-radius: var(--radius-md);
   color: #fff;
   transition: background-color 0.3s, transform 0.3s;
 }
 
 .social-icon:hover {
-  background-color: #42b983;
-  transform: scale(1.1);
+  background-color: var(--color-primary-dark);
+  color: #fff;
+  transform: translateY(-3px);
 }
 
 .social-icon svg {
@@ -135,7 +247,7 @@ const currentYear = computed(() => new Date().getFullYear())
 }
 
 .footer-links a:hover {
-  color: #42b983;
+  color: var(--color-primary-light);
   text-decoration: underline;
 }
 
@@ -147,8 +259,15 @@ const currentYear = computed(() => new Date().getFullYear())
 }
 
 .footer-links a:hover {
-  color: #42b983;
+  color: var(--color-primary-light);
   text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
 }
 
 .footer-bottom {
@@ -160,5 +279,24 @@ const currentYear = computed(() => new Date().getFullYear())
 .footer-bottom p {
   margin: 0;
   opacity: 0.8;
+}
+
+.footer-bottom .footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.footer-legal {
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem !important;
+}
+
+/* spazio per il pulsante WhatsApp fisso, che coprirebbe l'ultima riga */
+@media (max-width: 768px) {
+  .footer-bottom {
+    padding-bottom: 3.5rem;
+  }
 }
 </style>

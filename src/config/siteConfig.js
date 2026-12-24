@@ -13,6 +13,17 @@ export const siteConfig = {
   tagline: 'Il tuo B&B nel cuore della campagna',
   description: 'Bed & breakfast immerso nella natura, dove tradizione e comfort si incontrano per offrirvi un\'esperienza unica.',
   
+  // ========== DATI SOCIETÀ (titolare, privacy policy, footer) ==========
+  company: {
+    legalName: 'Azienda Agricola Mostarda Maria Cristina',
+    street: 'Via Fonte Giovannone, 4',
+    postalCode: '02018',
+    city: 'Poggio Bustone',
+    province: 'RI',
+    vatNumber: '01037350574', // Partita IVA
+    taxCode: 'MSTMCR73L64H282S' // Codice fiscale
+  },
+
   // ========== CONTATTI ==========
   contact: {
     phone: '+39 348 5240803',
@@ -73,6 +84,11 @@ export const siteConfig = {
     maxGuests: 10 // Ospiti massimi totali
   },
   
+  // ========== PRENOTAZIONI ==========
+  booking: {
+    url: 'https://www.booking.com/hotel/it/la-cascina-della-vachina.it.html?aid=311091&label=la-cascina-della-vachina-GALqNRVG6Wc3UzFeLRE67wS338505876930%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-383043018947%3Alp9214825%3Ali%3Adec%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YR10fBTovuitU5KVyXYg8iQ&sid=842f7197c5bd277ca0922c641772550e&dest_id=-125109&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1797614723&srpvid=dd0dc99eb81ef9fd51ae642fb30ab543&type=total&ucfs=1&' // Link alla pagina Booking.com della struttura: il bottone in Contatti compare solo se valorizzato
+  },
+
   // ========== SOCIAL MEDIA ==========
   social: {
     facebook: {
@@ -88,17 +104,34 @@ export const siteConfig = {
     }
   },
   
+  // ========== RECENSIONI ==========
+  // Punteggi e frasi si aggiornano a mano (pagina /recensioni). Con score null la card mostra solo il pulsante.
+  // Le frasi vanno copiate dalla recensione originale, con autore, piattaforma e data.
+  reviews: {
+    platforms: [
+      { id: 'google', name: 'Google', url: 'https://maps.app.goo.gl/5ZC6puHsu7ti9ysJ6', score: '4,4', scale: 5, count: 53 },
+      { id: 'tripadvisor', name: 'Tripadvisor', url: null, score: '4,4', scale: 5, count: 12 }, // url: vedi social.tripadvisor.url
+      { id: 'booking', name: 'Booking.com', url: null, score: '8,5', scale: 10, count: 84 } // url: vedi booking.url
+    ],
+    quotes: [
+      { text: 'La pulizia, l\'accoglienza, il luogo silenzioso e la colazione abbondante e genuina.', author: 'Fiorenzo', platform: 'Booking.com', date: 'giugno 2026' },
+      { text: 'Persone eccezionali disponibili ad ogni richiesta empatici mille volte oltre le mie aspettative ci torneremo sicuramente consigliandolo a tutti', author: 'Zasso', platform: 'Booking.com', date: 'maggio 2026' },
+      { text: 'Titolare gentile e disponibile, stanza pulita e accogliente, colazione varia sia salata che dolce con prodotti di qualità.', author: 'Rubin', platform: 'Booking.com', date: 'giugno 2025' },
+      { text: 'Ci siamo trovati benissimo in questo B&B situato in un luogo molto tranquillo tra i campi di girasoli. La stanza e il bagno sono molto spaziosi e puliti, dotati di tutto ciò che serve. La proprietaria è stata gentilissima e molto disponibile. La colazione (servita in giardino con il bel tempo) è davvero abbondante e provvista di tanti prodotti per celiaci, vegani, allergici e intolleranti (cosa molto gradita e non scontata). In poco tempo si raggiungono numerosi e interessanti luoghi. Consigliato!', author: 'MV', platform: 'Tripadvisor', date: 'agosto 2023' },
+      { text: 'Qualità prezzo ottimo in tutto..... camere accoglienti ,colazione ottima ricotta e fichi una delizia.... crostata, succhi di frutta, salame e formaggio etc... signora molto gentile e accogliente. Posto tranquillo....', author: 'Pietro Simone D', platform: 'Tripadvisor', date: 'luglio 2023' },
+      { text: 'Location tranquilla e curata, anche la stanza era accogliente e pulita', author: 'Milena', platform: 'Booking.com', date: 'agosto 2025' }
+    ]
+  },
+
   // ========== SERVIZI OFFERTI ==========
   services: [
     {
       id: 1,
       icon: '🥐',
       title: 'Colazione',
-      description: 'Inizia la giornata con la nostra colazione genuina',
+      description: 'La colazione è un buffet genuino di prodotti freschi: dal dolce al salato, caffè e bevande calde, con opzioni per celiaci, intolleranti al lattosio e vegetariani. Nei mesi più caldi potete farla all\'aperto. Vi servite da soli, e per questo vi chiediamo la cortesia di lavare le stoviglie che usate.',
       details: [
         'Prodotti freschi e locali',
-        'Torte artigianali',
-        'Marmellate artigianali',
         'Caffè e bevande calde',
         'Opzioni per celiaci, intolleranti al lattosio e vegetariani',
         'Possibilità di colazione all\'aperto nei mesi più caldi'
@@ -245,7 +278,9 @@ export const siteConfig = {
     { place: 'Farmacia', distance: '3 km' },
     { place: 'Ospedale', distance: '16 km' }
   ],
+
   
+  //TODO: Rivedere Seo, mi serve indicizazzione per b&B Rieti e poggio bustone
   // ========== SEO & METADATA ==========
   seo: {
     title: 'Cascina della Vachina - B&B nel cuore della campagna',
@@ -266,6 +301,12 @@ export const siteConfig = {
 // Helper function per formattare l'indirizzo completo
 export const getFullAddress = () => {
   const { street, postalCode, city, province } = siteConfig.address
+  return `${street}, ${postalCode} ${city} (${province})`
+}
+
+// Helper function per la sede legale della società
+export const getCompanyAddress = () => {
+  const { street, postalCode, city, province } = siteConfig.company
   return `${street}, ${postalCode} ${city} (${province})`
 }
 

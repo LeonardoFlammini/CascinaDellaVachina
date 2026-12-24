@@ -1,193 +1,271 @@
-<template>
+﻿<template>
   <div class="services">
-    <div class="page-header">
-      <h1>I Nostri Servizi</h1>
-      <p>Tutto quello che offriamo per il tuo comfort</p>
-    </div>
+    <PageHeader title="I Nostri Servizi" image="location/area-relax" />
 
-    <div class="container">
-      <div class="services-grid">
-        <div class="service-card" v-for="service in services" :key="service.id">
-          <div class="service-icon">{{ service.icon }}</div>
-          <h3>{{ service.title }}</h3>
+    <div class="services-grid">
+      <article v-for="service in siteConfig.services" :key="service.id" :class="['card', `s${service.id}`]">
+        <img v-if="photos[service.id]" :src="img(`location/${photos[service.id]}`)" alt="" loading="lazy">
+        <div class="body">
+          <h2>{{ service.title }}</h2>
           <p>{{ service.description }}</p>
           <ul v-if="service.details">
             <li v-for="detail in service.details" :key="detail">{{ detail }}</li>
           </ul>
+          <router-link v-if="service.id === 6" to="/dove-siamo" class="more">Scopri i dintorni <span aria-hidden="true">→</span></router-link>
         </div>
-      </div>
-
-      <section class="info-section">
-        <h2>Informazioni Utili</h2>
-        <div class="info-grid">
-          <div class="info-card">
-            <h4>Check-in / Check-out</h4>
-            <p><strong>Check-in:</strong> dalle {{ siteConfig.checkIn.from }} alle {{ siteConfig.checkIn.to }}</p>
-            <p><strong>Check-out:</strong> entro le {{ siteConfig.checkOut.time }}</p>
-            <p class="note">{{ siteConfig.checkIn.note }}</p>
-          </div>
-          <div class="info-card">
-            <h4>Cancellazione</h4>
-            <p>{{ siteConfig.policies.cancellation }}</p>
-            <p class="note">{{ siteConfig.policies.cancellationNote }}</p>
-          </div>
-          <div class="info-card">
-            <h4>Animali</h4>
-            <p>{{ siteConfig.policies.pets.description }}</p>
-            <!-- <p class="note">Supplemento di {{ siteConfig.policies.pets.fee }}</p> -->
-          </div>
-        </div>
-      </section>
+      </article>
     </div>
+
+    <section class="useful">
+      <h2>Prima di partire</h2>
+      <dl>
+        <div>
+          <dt>Check-in</dt>
+          <dd><strong>{{ siteConfig.checkIn.from }} – {{ siteConfig.checkIn.to }}</strong>{{ siteConfig.checkIn.note }}</dd>
+        </div>
+        <div>
+          <dt>Check-out</dt>
+          <dd><strong>Entro le {{ siteConfig.checkOut.time }}</strong></dd>
+        </div>
+        <div>
+          <dt>Cancellazione</dt>
+          <dd>{{ siteConfig.policies.cancellation }}</dd>
+        </div>
+        <div>
+          <dt>Animali</dt>
+          <dd>{{ siteConfig.policies.pets.description }}</dd>
+        </div>
+        <div>
+          <dt>Lingue parlate</dt>
+          <dd>{{ siteConfig.languages.join(', ') }}</dd>
+        </div>
+      </dl>
+      <router-link to="/contatti" class="book">Prenota il soggiorno</router-link>
+    </section>
   </div>
 </template>
 
 <script setup>
+import { img } from '@/utils/images'
+import PageHeader from '@/components/PageHeader.vue'
 import siteConfig from '@/config/siteConfig'
 
-const services = siteConfig.services
+// foto in public/images/location, per id del servizio
+const photos = {
+  1: 'sala-colazioni-vista-frontale',
+  4: 'area-giochi-vista-laterale'
+}
 </script>
 
 <style scoped>
-.page-header {
-  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-    url('/images/location/sala-colazioni-vista-laterale.jpeg') center/cover;
-  color: white;
-  text-align: center;
-  padding: 5rem 20px;
-}
-
-.page-header h1 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  color: white;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
-  font-weight: 700;
-}
-
-.page-header p {
-  font-size: 1.3rem;
-  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
-}
-
-.container {
+.services-grid,
+.useful {
   max-width: 1200px;
-  margin: 0 auto;
-  padding: 4rem 20px;
+  width: calc(100% - 2rem);
+  margin: 0.75rem auto 0;
 }
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-bottom: 4rem;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.75rem;
+  text-align: left;
 }
 
-.service-card {
-  background: white;
-  padding: 2rem;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+.card {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.5rem;
+  border-radius: var(--radius-2xl);
+  background: var(--color-bg-secondary);
 }
 
-.service-icon {
-  font-size: 3.5rem;
-  margin-bottom: 1rem;
+.card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: calc(var(--radius-2xl) - 0.5rem);
 }
 
-.service-card h3 {
-  color: #2c3e50;
-  margin-bottom: 1rem;
-  font-size: 1.5rem;
-}
-
-.service-card p {
-  color: #666;
-  margin-bottom: 1rem;
-  line-height: 1.6;
-}
-
-.service-card ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.service-card li {
-  color: #555;
-  padding: 0.5rem 0;
-  padding-left: 1.5rem;
-  position: relative;
-}
-
-.service-card li::before {
-  content: '✓';
-  position: absolute;
-  left: 0;
-  color: #42b983;
-  font-weight: bold;
-}
-
-.info-section {
-  background-color: #f8f9fa;
-  padding: 3rem;
-  border-radius: 10px;
-  margin-top: 3rem;
-}
-
-.info-section h2 {
-  text-align: center;
-  color: #2c3e50;
-  margin-bottom: 2rem;
-  font-size: 2rem;
-}
-
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
-}
-
-.info-card {
-  background: white;
+.body {
   padding: 1.5rem;
-  border-radius: 8px;
 }
 
-.info-card h4 {
-  color: #42b983;
+.card h2 {
+  margin-bottom: 0.25rem;
+  font-size: var(--font-size-2xl);
+  color: inherit;
+}
+
+.card p {
   margin-bottom: 1rem;
-  font-size: 1.3rem;
 }
 
-.info-card p {
-  color: #555;
-  margin: 0.5rem 0;
-  line-height: 1.6;
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
 }
 
-.info-card .note {
-  color: #888;
-  font-size: 0.9rem;
-  font-style: italic;
-  margin-top: 0.8rem;
+li {
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-primary);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
 }
 
-@media (max-width: 768px) {
-  .page-header h1 {
-    font-size: 2rem;
+/* colazione: foto e testo affiancati */
+.s1 {
+  grid-column: 1 / -1;
+  flex-direction: row;
+}
+
+.s1 img {
+  width: 55%;
+  height: auto;
+  min-height: 360px;
+}
+
+.s1 .body {
+  flex: 1;
+  align-self: center;
+}
+
+.s2,
+.s3 {
+  grid-column: span 6;
+}
+
+.s4 {
+  grid-column: span 7;
+}
+
+.s5 {
+  grid-column: span 5;
+  justify-content: center;
+  background: var(--color-bg-dark);
+  color: white;
+}
+
+.s5 li {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.s3 {
+  background: var(--color-accent);
+  color: var(--color-bg-dark);
+}
+
+.s6 {
+  grid-column: 1 / -1;
+  background: var(--color-bg-tertiary);
+}
+
+.more {
+  display: inline-block;
+  margin-top: 1.25rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.useful {
+  padding: 2rem;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  text-align: left;
+}
+
+.useful h2 {
+  margin-bottom: 1.5rem;
+  font-size: var(--font-size-2xl);
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+}
+
+dt {
+  margin-bottom: 0.25rem;
+  color: var(--color-primary-dark);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+dd strong {
+  display: block;
+  font-size: var(--font-size-xl);
+  color: var(--color-text-primary);
+}
+
+.book {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-dark);
+  color: white;
+  font-weight: 600;
+}
+
+.book:hover {
+  background: var(--color-primary-darker);
+  color: white;
+}
+
+@media (max-width: 900px) {
+  .card,
+  .s4,
+  .s5 {
+    grid-column: 1 / -1;
   }
-  
-  .page-header p {
-    font-size: 1.1rem;
+
+  .s1 {
+    flex-direction: column;
   }
-  
-  .services-grid {
-    grid-template-columns: 1fr;
+
+  .s1 img {
+    width: 100%;
+    height: 260px;
+    min-height: 0;
   }
-  
-  .info-section {
-    padding: 2rem 1rem;
+
+  .card img {
+    height: 200px;
+  }
+
+  .body {
+    padding: 1.25rem 1rem;
+  }
+
+  .useful {
+    padding: 1.5rem 1.25rem;
+  }
+
+  dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .book {
+    display: block;
+    text-align: center;
+  }
+}
+
+/* parcheggio e Wi-Fi affiancati da tablet in su */
+@media (min-width: 601px) and (max-width: 900px) {
+  .s2,
+  .s3 {
+    grid-column: span 6;
   }
 }
 </style>

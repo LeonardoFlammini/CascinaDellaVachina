@@ -1,9 +1,6 @@
-<template>
+﻿<template>
   <div class="gallery">
-    <div class="page-header">
-      <h1>Galleria Fotografica</h1>
-      <p>Scopri la bellezza della nostra struttura</p>
-    </div>
+    <PageHeader title="Galleria Fotografica" image="gallery/lago-lungo-pontile" />
 
     <div class="container">
       <!-- Category Filters -->
@@ -11,6 +8,8 @@
         <button 
           v-for="category in categories" 
           :key="category"
+          type="button"
+          :aria-pressed="selectedCategory === category"
           @click="selectedCategory = category"
           :class="['filter-btn', { active: selectedCategory === category }]"
         >
@@ -19,42 +18,39 @@
       </div>
 
       <!-- Gallery Grid -->
-      <div class="gallery-grid">
+      <div class="gallery-grid" :class="{ loading: !ready }">
         <div 
           v-for="(image, index) in filteredImages" 
-          :key="index"
+          :key="image.url"
           class="gallery-item"
           @click="openLightbox(index)"
         >
-          <img :src="image.url" :alt="image.title">
+          <LazyImg :src="image.url" :alt="image.title" :hold="!ready" @loaded="loadedCount++" />
           <div class="image-overlay">
             <span class="image-title">{{ image.title }}</span>
           </div>
         </div>
       </div>
 
-      <!-- Lightbox -->
-      <div v-if="lightboxOpen" class="lightbox" @click="closeLightbox">
-        <button class="close-btn" @click.stop="closeLightbox">&times;</button>
-        <button class="nav-btn prev" @click.stop="prevImage">&lsaquo;</button>
-        <button class="nav-btn next" @click.stop="nextImage">&rsaquo;</button>
-        <img :src="filteredImages[currentImageIndex]?.url" :alt="filteredImages[currentImageIndex]?.title">
-        <div class="lightbox-caption">{{ filteredImages[currentImageIndex]?.title }}</div>
-      </div>
+      <Lightbox
+        v-if="lightboxIndex !== null"
+        v-model:index="lightboxIndex"
+        :images="lightboxImages"
+        @close="lightboxIndex = null"
+      />
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import PageHeader from '@/components/PageHeader.vue'
+import { ref, computed, watch } from 'vue'
 import { siteConfig } from '@/config/siteConfig'
+import LazyImg from '@/components/LazyImg.vue'
+import Lightbox from '@/components/Lightbox.vue'
+import { images as photoModules } from '@/utils/images'
 
 const selectedCategory = ref('')
-const lightboxOpen = ref(false)
-const currentImageIndex = ref(0)
-
-// Carica dinamicamente tutte le immagini da public/images e sottocartelle
-const imageModules = import.meta.glob('/public/images/**/*.{jpg,jpeg,png,webp}', { eager: true, query: '?url', import: 'default' })
 
 // Processa le immagini ed evita duplicati
 const loadImages = () => {
@@ -62,9 +58,9 @@ const loadImages = () => {
   const seenFilenames = new Set() // Per tracciare i duplicati
   const foundCategories = new Set() // Categorie trovate dinamicamente
   
-  for (const [path, url] of Object.entries(imageModules)) {
+  for (const [path, url] of Object.entries(photoModules)) {
     // Escludi immagini dalla cartella 'hero'
-    if (path.includes('/hero/')) {
+    if (path.startsWith('hero/')) {
       continue
     }
     
@@ -77,10 +73,10 @@ const loadImages = () => {
     }
     seenFilenames.add(filename)
     
-    // Estrai categoria dal path (es: /public/images/rooms/chiara/1.jpg -> "rooms")
-    const pathParts = path.replace('/public/images/', '').split('/')
+    // Estrai categoria dal path (es: rooms/chiara/camera-chiara-letto -> "rooms")
+    const pathParts = path.split('/')
     let category = 'Generale'
-    let title = filename.replace(/\.\w+$/, '') // Nome file senza estensione
+    let title = filename
     
     if (pathParts.length > 1) {
       // Ha sottocartelle
@@ -151,47 +147,32 @@ const filteredImages = computed(() => {
   return images.value.filter(img => img.category === selectedCategory.value)
 })
 
+// Skeleton finché tutte le immagini della tab selezionata sono caricate
+const loadedCount = ref(0)
+const delayDone = ref(!import.meta.env.DEV)
+const ready = computed(() => delayDone.value && loadedCount.value >= filteredImages.value.length)
+
+// Solo in sviluppo (npm run dev): ritardo artificiale per vedere sempre lo skeleton
+watch(selectedCategory, () => { loadedCount.value = 0 })
+if (import.meta.env.DEV) {
+  const DEV_DELAY_MS = 2000
+  const startDelay = () => {
+    delayDone.value = false
+    setTimeout(() => { delayDone.value = true }, DEV_DELAY_MS)
+  }
+  startDelay()
+  watch(selectedCategory, startDelay)
+}
+
+const lightboxIndex = ref(null)
+const lightboxImages = computed(() => filteredImages.value.map((img) => ({ src: img.url, caption: img.title })))
+
 const openLightbox = (index) => {
-  currentImageIndex.value = index
-  lightboxOpen.value = true
-  document.body.style.overflow = 'hidden'
-}
-
-const closeLightbox = () => {
-  lightboxOpen.value = false
-  document.body.style.overflow = 'auto'
-}
-
-const nextImage = () => {
-  currentImageIndex.value = (currentImageIndex.value + 1) % filteredImages.value.length
-}
-
-const prevImage = () => {
-  currentImageIndex.value = (currentImageIndex.value - 1 + filteredImages.value.length) % filteredImages.value.length
+  lightboxIndex.value = index
 }
 </script>
 
 <style scoped>
-.page-header {
-  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-    url('/images/gallery/lago-lungo-pontile.jpeg') center/cover;
-  color: white;
-  text-align: center;
-  padding: 5rem 20px;
-}
-
-.page-header h1 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  color: white;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
-  font-weight: 700;
-}
-
-.page-header p {
-  font-size: 1.3rem;
-  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
-}
 
 .container {
   max-width: 1400px;
@@ -202,30 +183,34 @@ const prevImage = () => {
 .filters {
   display: flex;
   justify-content: center;
-  gap: 1rem;
-  margin-bottom: 3rem;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 3rem;
+  padding: 6px;
   flex-wrap: wrap;
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-lg);
 }
 
 .filter-btn {
-  padding: 0.8rem 1.5rem;
-  border: 2px solid #e0e0e0;
-  background: white;
-  color: #555;
-  border-radius: 25px;
+  min-height: 44px;
+  padding: 0 1.5rem;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  border-radius: calc(var(--radius-lg) - 6px);
   cursor: pointer;
-  transition: all 0.3s;
+  transition: background-color 0.2s, color 0.2s;
   font-weight: 500;
 }
 
 .filter-btn:hover {
-  border-color: #42b983;
-  color: #42b983;
+  background: var(--color-bg-primary);
 }
 
 .filter-btn.active {
-  background-color: #42b983;
-  border-color: #42b983;
+  background-color: var(--color-primary-dark);
   color: white;
 }
 
@@ -237,7 +222,7 @@ const prevImage = () => {
 .gallery-item {
   position: relative;
   overflow: hidden;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   break-inside: avoid;
   margin-bottom: 1.5rem;
@@ -251,14 +236,15 @@ const prevImage = () => {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-.gallery-item img {
-  width: 100%;
-  height: auto;
-  display: block;
+.gallery-grid.loading .gallery-item {
+  pointer-events: none;
+}
+
+.gallery-item :deep(img) {
   transition: transform 0.3s;
 }
 
-.gallery-item:hover img {
+.gallery-item:hover :deep(img) {
   transform: scale(1.1);
 }
 
@@ -282,91 +268,6 @@ const prevImage = () => {
   font-weight: 500;
 }
 
-/* Lightbox */
-.lightbox {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.95);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  padding: 2rem;
-}
-
-.lightbox img {
-  max-width: 90%;
-  max-height: 80vh;
-  object-fit: contain;
-  border-radius: 5px;
-}
-
-.close-btn {
-  position: absolute;
-  top: 2rem;
-  right: 2rem;
-  background: none;
-  border: none;
-  color: white;
-  font-size: 3rem;
-  cursor: pointer;
-  width: 50px;
-  height: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.3s;
-}
-
-.close-btn:hover {
-  transform: scale(1.2);
-}
-
-.nav-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.2);
-  border: none;
-  color: white;
-  font-size: 3rem;
-  cursor: pointer;
-  width: 60px;
-  height: 60px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  transition: background 0.3s;
-}
-
-.nav-btn:hover {
-  background: rgba(255, 255, 255, 0.3);
-}
-
-.nav-btn.prev {
-  left: 2rem;
-}
-
-.nav-btn.next {
-  right: 2rem;
-}
-
-.lightbox-caption {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  color: white;
-  font-size: 1.2rem;
-  background: rgba(0, 0, 0, 0.7);
-  padding: 1rem 2rem;
-  border-radius: 5px;
-}
-
 @media (max-width: 1024px) {
   .gallery-grid {
     column-count: 2;
@@ -379,13 +280,7 @@ const prevImage = () => {
 }
 
 @media (max-width: 768px) {
-  .page-header h1 {
-    font-size: 2rem;
-  }
   
-  .page-header p {
-    font-size: 1.1rem;
-  }
   
   .gallery-grid {
     column-count: 1;
@@ -396,24 +291,5 @@ const prevImage = () => {
     margin-bottom: 1rem;
   }
   
-  .nav-btn {
-    width: 40px;
-    height: 40px;
-    font-size: 2rem;
-  }
-  
-  .nav-btn.prev {
-    left: 1rem;
-  }
-  
-  .nav-btn.next {
-    right: 1rem;
-  }
-  
-  .close-btn {
-    top: 1rem;
-    right: 1rem;
-    font-size: 2rem;
-  }
 }
 </style>

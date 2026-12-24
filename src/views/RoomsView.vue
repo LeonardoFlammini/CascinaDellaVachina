@@ -1,305 +1,201 @@
-<template>
+﻿<template>
   <div class="rooms">
-    <div class="page-header">
-      <h1>Le Nostre Camere</h1>
-      <p>Comfort e accoglienza per il tuo soggiorno</p>
-    </div>
+    <PageHeader title="Le Nostre Camere" image="rooms/francesco/camera-francesco-letto" />
 
-    <div class="container">
-      <div class="rooms-grid">
-        <router-link 
-          v-for="room in rooms" 
-          :key="room.id" 
-          :to="`/camere/${room.slug}`"
-          class="room-card-link"
-        >
-          <div class="room-card">
-            <div class="room-image">
-              <img :src="room.image" :alt="room.name">
-            </div>
-            <div class="room-content">
-              <h3>{{ room.name }}</h3>
-              <p class="room-description">{{ room.description }}</p>
-              <div class="room-features">
-                <span class="feature">
-                  <span class="icon">👥</span> {{ room.capacity }} persone
-                </span>
-                <span class="feature">
-                  <span class="icon">🛏️</span> {{ room.beds }}
-                </span>
-                <span class="feature">
-                  <span class="icon">🚿</span> {{ room.bathroom }}
-                </span>
-              </div>
-              <div class="room-amenities">
-                <span v-for="amenity in room.amenities" :key="amenity" class="amenity">
-                  {{ amenity }}
-                </span>
-              </div>
-              <div class="room-footer">
-                <span class="price">Da {{ room.price }}€/notte</span>
-                <span class="btn-book">Dettagli</span>
-              </div>
-            </div>
+    <div class="rooms-grid">
+      <router-link 
+        v-for="room in rooms" 
+        :key="room.slug" 
+        :id="room.slug"
+        :to="`/camere/${room.slug}`"
+        class="room-card-link"
+      >
+        <article class="room-card">
+          <div class="room-image">
+            <LazyImg :src="room.image" :alt="room.name" fill />
+            <span class="price">Da <strong>{{ room.price }}€</strong>/notte</span>
           </div>
-        </router-link>
-      </div>
+          <div class="room-content">
+            <h2>{{ room.name }}</h2>
+            <p class="room-facts">{{ room.capacity }} persone · {{ room.beds }} · {{ room.bathroom }}</p>
+            <p class="room-description">{{ room.summary }}</p>
+            <ul class="room-amenities">
+              <li v-for="amenity in room.cardAmenities" :key="amenity">{{ amenity }}</li>
+            </ul>
+            <span class="more">Scopri la camera <span aria-hidden="true">→</span></span>
+          </div>
+        </article>
+      </router-link>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { images } from '@/utils/images'
+import PageHeader from '@/components/PageHeader.vue'
+import LazyImg from '@/components/LazyImg.vue'
+import { rooms as allRooms } from '@/config/rooms'
+import { onMounted } from 'vue'
+import { useRoute } from 'vue-router'
 
-// Carica tutte le immagini rooms tramite Vite (gestisce base URL e hash automaticamente)
-const allRoomImages = import.meta.glob(
-  '/public/images/rooms/**/*.{jpg,jpeg,png,webp}',
-  { eager: true, query: '?url', import: 'default' }
-)
+// Tornando da una camera, il focus torna sulla sua card (lo scroll lo fa il router)
+const route = useRoute()
+onMounted(() => {
+  if (route.hash) document.getElementById(route.hash.slice(1))?.focus({ preventScroll: true })
+})
 
-function getRoomImage(filename) {
-  const entry = Object.entries(allRoomImages).find(([path]) => path.endsWith(filename))
-  return entry ? entry[1] : ''
+// La copertina è la foto rooms/<slug>/<cover> (senza estensione)
+function getRoomImage(room) {
+  return images[`rooms/${room.slug}/${room.cover}`] ?? ''
 }
 
-const rooms = ref([
-  {
-    id: 1,
-    slug: 'chiara',
-    name: 'Camera Chiara',
-    description: 'Camera luminosa e accogliente con vista sul giardino, perfetta per coppie.',
-    capacity: 2,
-    beds: 'Letto matrimoniale',
-    bathroom: 'Bagno privato',
-    amenities: ['Wi-Fi', 'TV', 'Aria condizionata', 'Armadio','Camera accessibile per persone con disabilità', 'Bagno finestrato', 'Scrivania'],
-    price: 60,
-    image: getRoomImage('camera-chiara-letto.jpeg')
-  },
-  {
-    id: 2,
-    slug: 'elena',
-    name: 'Camera Elena',
-    description: 'Elegante camera doppia con arredi raffinati e atmosfera rilassante.',
-    capacity: 2,
-    beds: 'Letto matrimoniale',
-    bathroom: 'Bagno privato',
-    amenities: ['Wi-Fi', 'TV', 'Aria condizionata', 'Armadio','Camera accessibile per persone con disabilità','Scrivania'],
-    price: 60,
-    image: getRoomImage('camera-elena-letto.jpeg')
-  },
-  {
-    id: 3,
-    slug: 'giovanna',
-    name: 'Camera Giovanna',
-    description: 'Briosa e luminosa camera ideale per coppie.',
-    capacity: 4,
-    beds: 'Letto matrimoniale',
-    bathroom: 'Bagno privato',
-    amenities: ['Wi-Fi', 'TV', 'Aria condizionata', 'Armadio','Scrivania', 'Mini frigo', 'Bagno finestrato'],
-    price: 60,
-    image: getRoomImage('camera-giovanna-letto.jpeg')
-  },
-  {
-    id: 4,
-    slug: 'francesco',
-    name: 'Camera Francesco',
-    description: 'Camera spaziosa con letti confortevoli, ideale per famiglie o gruppi.',
-    capacity: 4,
-    beds: 'Letto matrimoniale e 2 letti singoli',
-    bathroom: 'Bagno privato',
-    amenities: ['Wi-Fi', 'TV', 'Aria condizionata', 'Armadio','Scrivania', 'Mini frigo', 'Zona Giorno', 'Affaccio Cortile'],
-    price: 104,
-    image: getRoomImage('camera-francesco-vista-laterale.jpeg')
-  },
-  {
-    id: 5,
-    slug: 'alice',
-    name: 'Camera Alice',
-    description: 'Briosa e luminosa camera ideale per coppie.',
-    capacity: 2,
-    beds: 'Letto matrimoniale',
-    bathroom: 'Bagno privato',
-    amenities: ['Wi-Fi', 'TV', 'Aria condizionata', 'Armadio','Scrivania', 'Mini frigo', 'Bagno finestrato'],
-    price: 60,
-    image: getRoomImage('camera-alice-letto-2.jpeg')
-  }
-])
+const rooms = allRooms.map((room) => ({ ...room, image: getRoomImage(room) }))
 </script>
 
 <style scoped>
-.page-header {
-  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
-    url('/images/rooms/francesco/camera-francesco-letto.jpeg') center/cover;
-  color: white;
-  text-align: center;
-  padding: 5rem 20px;
-}
-
-.page-header h1 {
-  font-size: 3rem;
-  margin-bottom: 1rem;
-  color: white;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
-  font-weight: 700;
-}
-
-.page-header p {
-  font-size: 1.3rem;
-  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 4rem 20px;
-}
-
 .rooms-grid {
   display: grid;
-  gap: 3rem;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.75rem;
+  width: calc(100% - 2rem);
+  max-width: 1200px;
+  margin: 0.75rem auto 0;
+  text-align: left;
 }
 
+/* prima fila due camere grandi, poi tre */
 .room-card-link {
-  text-decoration: none;
+  grid-column: span 2;
+  scroll-margin-top: 150px; /* barra palette + header fisso */
   color: inherit;
-  display: block;
+  border-radius: var(--radius-2xl);
+}
+
+.room-card-link:nth-child(-n + 2) {
+  grid-column: span 3;
 }
 
 .room-card {
-  background: white;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  display: grid;
-  grid-template-columns: 400px 1fr;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.5rem;
+  border-radius: var(--radius-2xl);
+  background: var(--color-bg-secondary);
   transition: transform 0.3s, box-shadow 0.3s;
-  cursor: pointer;
 }
 
 .room-card-link:hover .room-card {
   transform: translateY(-5px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-xl);
 }
 
 .room-image {
-  width: 100%;
-  height: 100%;
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+  border-radius: calc(var(--radius-2xl) - 0.5rem);
 }
 
-.room-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.room-card-link:nth-child(-n + 2) .room-image {
+  height: 340px;
+}
+
+.price {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.price strong {
+  font-size: var(--font-size-xl);
+  color: var(--color-primary-dark);
 }
 
 .room-content {
-  padding: 2rem;
+  flex: 1;
   display: flex;
   flex-direction: column;
+  padding: 1.25rem 1rem 0.75rem;
 }
 
-.room-content h3 {
-  color: #2c3e50;
-  margin-bottom: 1rem;
-  font-size: 1.8rem;
+.room-content h2 {
+  margin-bottom: 0.25rem;
+  font-size: var(--font-size-2xl);
+}
+
+.room-content p {
+  margin-bottom: 0.75rem;
+}
+
+.room-facts {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
 }
 
 .room-description {
-  color: #666;
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-}
-
-.room-features {
-  display: flex;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
-  flex-wrap: wrap;
-}
-
-.feature {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: #555;
-}
-
-.icon {
-  font-size: 1.2rem;
+  color: var(--color-text-tertiary);
 }
 
 .room-amenities {
   display: flex;
-  gap: 0.8rem;
   flex-wrap: wrap;
-  margin-bottom: 1.5rem;
+  gap: 0.4rem;
+  list-style: none;
+  margin-bottom: 1.25rem;
 }
 
-.amenity {
-  background-color: #f0f0f0;
-  padding: 0.4rem 0.8rem;
-  border-radius: 5px;
-  font-size: 0.9rem;
-  color: #555;
+.room-amenities li {
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-primary);
+  font-size: var(--font-size-sm);
 }
 
-.room-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.more {
   margin-top: auto;
-  padding-top: 1.5rem;
-  border-top: 1px solid #eee;
-}
-
-.price {
-  font-size: 1.5rem;
   font-weight: 600;
-  color: #42b983;
+  color: var(--color-primary-dark);
 }
 
-.btn-book {
-  padding: 0.8rem 2rem;
-  background-color: #42b983;
-  color: white;
-  text-decoration: none;
-  border-radius: 5px;
-  font-weight: 600;
-  transition: background-color 0.3s;
-  display: inline-block;
-}
-
-.room-card-link:hover .btn-book {
-  background-color: #359268;
-}
-
-@media (max-width: 968px) {
-  .room-card {
-    grid-template-columns: 1fr;
+@media (max-width: 1024px) {
+  .room-card-link,
+  .room-card-link:nth-child(-n + 2) {
+    grid-column: span 3;
   }
-  
-  .room-image {
-    height: 300px;
+
+  /* con un numero dispari, l'ultima riempie la riga */
+  .room-card-link:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .room-image,
+  .room-card-link:nth-child(-n + 2) .room-image {
+    height: 260px;
   }
 }
 
-@media (max-width: 768px) {
-  .page-header h1 {
-    font-size: 2rem;
+@media (max-width: 600px) {
+  .room-card-link,
+  .room-card-link:nth-child(-n + 2) {
+    grid-column: 1 / -1;
   }
-  
-  .page-header p {
-    font-size: 1.1rem;
+
+  .room-image,
+  .room-card-link:nth-child(-n + 2) .room-image {
+    height: 220px;
   }
-  
-  .room-footer {
-    flex-direction: column;
-    gap: 1rem;
-    align-items: stretch;
-  }
-  
-  .btn-book {
-    text-align: center;
+
+  /* sul telefono bastano i dati essenziali, il resto è nella pagina camera */
+  .room-description,
+  .room-amenities {
+    display: none;
   }
 }
 </style>
