@@ -80,6 +80,7 @@ const pages = [
   { to: '/servizi', label: 'Servizi' },
   { to: '/dove-siamo', label: 'Dove Siamo' },
   { to: '/galleria', label: 'Galleria' },
+  { to: '/recensioni', label: 'Recensioni' },
   { to: '/contatti', label: 'Prenota' }
 ]
 

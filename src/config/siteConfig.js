@@ -104,6 +104,25 @@ export const siteConfig = {
     }
   },
   
+  // ========== RECENSIONI ==========
+  // Punteggi e frasi si aggiornano a mano (pagina /recensioni). Con score null la card mostra solo il pulsante.
+  // Le frasi vanno copiate dalla recensione originale, con autore, piattaforma e data.
+  reviews: {
+    platforms: [
+      { id: 'google', name: 'Google', url: 'https://maps.app.goo.gl/5ZC6puHsu7ti9ysJ6', score: '4,4', scale: 5, count: 53 },
+      { id: 'tripadvisor', name: 'Tripadvisor', url: null, score: '4,4', scale: 5, count: 12 }, // url: vedi social.tripadvisor.url
+      { id: 'booking', name: 'Booking.com', url: null, score: '8,5', scale: 10, count: 84 } // url: vedi booking.url
+    ],
+    quotes: [
+      { text: 'La pulizia, l\'accoglienza, il luogo silenzioso e la colazione abbondante e genuina.', author: 'Fiorenzo', platform: 'Booking.com', date: 'giugno 2026' },
+      { text: 'Persone eccezionali disponibili ad ogni richiesta empatici mille volte oltre le mie aspettative ci torneremo sicuramente consigliandolo a tutti', author: 'Zasso', platform: 'Booking.com', date: 'maggio 2026' },
+      { text: 'Titolare gentile e disponibile, stanza pulita e accogliente, colazione varia sia salata che dolce con prodotti di qualità.', author: 'Rubin', platform: 'Booking.com', date: 'giugno 2025' },
+      { text: 'Ci siamo trovati benissimo in questo B&B situato in un luogo molto tranquillo tra i campi di girasoli. La stanza e il bagno sono molto spaziosi e puliti, dotati di tutto ciò che serve. La proprietaria è stata gentilissima e molto disponibile. La colazione (servita in giardino con il bel tempo) è davvero abbondante e provvista di tanti prodotti per celiaci, vegani, allergici e intolleranti (cosa molto gradita e non scontata). In poco tempo si raggiungono numerosi e interessanti luoghi. Consigliato!', author: 'MV', platform: 'Tripadvisor', date: 'agosto 2023' },
+      { text: 'Qualità prezzo ottimo in tutto..... camere accoglienti ,colazione ottima ricotta e fichi una delizia.... crostata, succhi di frutta, salame e formaggio etc... signora molto gentile e accogliente. Posto tranquillo....', author: 'Pietro Simone D', platform: 'Tripadvisor', date: 'luglio 2023' },
+      { text: 'Location tranquilla e curata, anche la stanza era accogliente e pulita', author: 'Milena', platform: 'Booking.com', date: 'agosto 2025' }
+    ]
+  },
+
   // ========== SERVIZI OFFERTI ==========
   services: [
     {

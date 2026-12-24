@@ -8,6 +8,7 @@ import LocationView from '../views/LocationView.vue'
 import GalleryView from '../views/GalleryView.vue'
 import ContactsView from '../views/ContactsView.vue'
 import PrivacyPolicyView from '../views/PrivacyPolicyView.vue'
+import ReviewsView from '../views/ReviewsView.vue'
 import NotFoundView from '../views/NotFoundView.vue'
 
 const routes = [
@@ -53,6 +54,12 @@ const routes = [
     name: 'contacts',
     component: ContactsView,
     meta: { title: 'Prenota - Cascina della Vachina' }
+  },
+  {
+    path: '/recensioni',
+    name: 'reviews',
+    component: ReviewsView,
+    meta: { title: 'Recensioni degli ospiti - Cascina della Vachina' }
   },
   {
     path: '/privacy-policy',
